@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simple Flashcard</title>
+  <meta name="description" content="Create, learn, test and export flashcards. Free, no account, your data stays yours.">
+  <meta name="theme-color" content="#0e1628">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!-- SheetJS: reads/writes .xls and .xlsx -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+  <script src="js/io.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner wrap">
+      <a href="#/" class="wordmark"><span class="logo" aria-hidden="true"></span>Simple Flashcard</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#/decks">Decks</a>
+        <a href="#/how">How it works</a>
+      </nav>
+      <a href="#/new" class="btn btn-sm btn-primary">New deck</a>
+    </div>
+  </header>
+
+  <main id="app" class="wrap"></main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="wordmark"><span class="logo" aria-hidden="true"></span>Simple Flashcard</span>
+      <span class="meta">Decks are stored in this browser. Export them to keep a copy.</span>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
