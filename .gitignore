@@ -1,0 +1,8 @@
+target/
+.env
+*.log
+.idea/
+.vscode/
+*.iml
+node_modules/
+docs/client_secret_581054756868-k6ckaujai2kir5aanpq776hnfd3u67kc.apps.googleusercontent.com.json

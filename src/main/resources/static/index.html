@@ -6,6 +6,7 @@
   <title>Simple Flashcard</title>
   <meta name="description" content="Create, learn, test and export flashcards. Free, no account, your data stays yours.">
   <meta name="theme-color" content="#0e1628">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,6 +14,7 @@
   <!-- SheetJS: reads/writes .xls and .xlsx -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
   <script src="js/io.js" defer></script>
+  <script src="js/store.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
 <body>
@@ -23,7 +25,10 @@
         <a href="#/decks">Decks</a>
         <a href="#/how">How it works</a>
       </nav>
-      <a href="#/new" class="btn btn-sm btn-primary">New deck</a>
+      <div class="nav-right">
+        <span id="account"></span>
+        <a href="#/new" class="btn btn-sm btn-primary">New deck</a>
+      </div>
     </div>
   </header>
 
@@ -32,7 +37,7 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <span class="wordmark"><span class="logo" aria-hidden="true"></span>Simple Flashcard</span>
-      <span class="meta">Decks are stored in this browser. Export them to keep a copy.</span>
+      <span class="meta" id="footer-note">Decks are stored in this browser. Export them to keep a copy.</span>
     </div>
   </footer>
 

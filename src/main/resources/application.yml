@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: simple-flashcard
+  config:
+    # Lets you keep secrets in a local .env file (KEY=value per line). Never commit it.
+    # Tests point ENV_FILE elsewhere so your real settings don't leak into them.
+    import: optional:file:${ENV_FILE:.env}[.properties]
+  mongodb:
+    # Local default works with `docker compose up -d`. In production, set MONGODB_URI to the Atlas string.
+    uri: ${MONGODB_URI:mongodb://localhost:27017/?directConnection=true}
+    database: ${MONGODB_DATABASE:simple_flashcard}
+  jackson:
+    deserialization:
+      # Optional flags like "finished": false can be left out of request bodies.
+      fail-on-null-for-primitives: false
+  threads:
+    virtual:
+      enabled: true
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  # Set FORWARD_HEADERS_STRATEGY=framework when running behind a proxy/load balancer (Render, Fly, Cloud Run).
+  forward-headers-strategy: ${FORWARD_HEADERS_STRATEGY:none}
+  error:
+    include-message: never
+  compression:
+    enabled: true
+
+app:
+  base-url: ${BASE_URL:http://localhost:8080}
+  google:
+    client-id: ${GOOGLE_CLIENT_ID:}
+    client-secret: ${GOOGLE_CLIENT_SECRET:}
+  session:
+    cookie-name: SF_SESSION
+    # Must be true in production (HTTPS).
+    secure-cookie: ${SECURE_COOKIE:false}
+    timeout: 30d
+
+logging:
+  level:
+    org.mongodb.driver: warn
