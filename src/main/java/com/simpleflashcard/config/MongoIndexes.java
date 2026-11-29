@@ -15,6 +15,7 @@ import org.springframework.stereotype.Component;
 import com.simpleflashcard.deck.Deck;
 import com.simpleflashcard.deck.DeckProgress;
 import com.simpleflashcard.session.MongoSessionRepository;
+import com.simpleflashcard.social.Report;
 import com.simpleflashcard.study.StudyDay;
 import com.simpleflashcard.study.StudySession;
 import com.simpleflashcard.user.User;
@@ -41,6 +42,12 @@ public class MongoIndexes implements ApplicationRunner {
         decks.createIndex(new Index().on("ownerId", Direction.ASC).on("updatedAt", Direction.DESC)
                 .named("owner_updated"));
         decks.createIndex(new Index().on("shareId", Direction.ASC).unique().named("shareId_unique"));
+        // Explore without text: popular / newest public decks, and by tag.
+        decks.createIndex(new Index().on("visibility", Direction.ASC).on("stats.likes", Direction.DESC)
+                .on("stats.studies", Direction.DESC).on("stats.views", Direction.DESC).named("public_popular"));
+        decks.createIndex(new Index().on("visibility", Direction.ASC).on("publishedAt", Direction.DESC)
+                .named("public_new"));
+        decks.createIndex(new Index().on("tags", Direction.ASC).named("tags"));
 
         var progress = mongo.indexOps(DeckProgress.class);
         progress.createIndex(new Index().on("userId", Direction.ASC).on("deckId", Direction.ASC).unique()
@@ -56,6 +63,25 @@ public class MongoIndexes implements ApplicationRunner {
 
         mongo.indexOps(StudyDay.class).createIndex(new Index().on("userId", Direction.ASC).on("day", Direction.ASC)
                 .unique().named("user_day_unique"));
+
+        for (String c : new String[] {"likes", "bookmarks"}) {
+            var ops = mongo.indexOps(c);
+            ops.createIndex(new Index().on("userId", Direction.ASC).on("deckId", Direction.ASC).unique()
+                    .named("user_deck_unique"));
+            ops.createIndex(new Index().on("deckId", Direction.ASC).named("deck"));
+        }
+        mongo.indexOps("bookmarks").createIndex(new Index().on("userId", Direction.ASC)
+                .on("createdAt", Direction.DESC).named("user_recent"));
+        var views = mongo.indexOps("deckViews");
+        views.createIndex(new Index().on("createdAt", Direction.ASC).expire(Duration.ofDays(2)).named("expire_ttl"));
+        views.createIndex(new Index().on("deckId", Direction.ASC).named("deck"));
+        var reports = mongo.indexOps(Report.class);
+        // One open report per person per deck; once it's closed they can report again.
+        reports.createIndex(new Index().on("deckId", Direction.ASC).on("reporterId", Direction.ASC).unique()
+                .partial(PartialIndexFilter.of(where("status").is("OPEN"))).named("open_per_reporter"));
+        reports.createIndex(new Index().on("status", Direction.ASC).on("createdAt", Direction.DESC)
+                .named("status_recent"));
+        reports.createIndex(new Index().on("reporterId", Direction.ASC).named("reporter"));
 
         var sessions = mongo.indexOps(MongoSessionRepository.COLLECTION);
         sessions.createIndex(new Index().on("expireAt", Direction.ASC).expire(Duration.ZERO).named("expire_ttl"));

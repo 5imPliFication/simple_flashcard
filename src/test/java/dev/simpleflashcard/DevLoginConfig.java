@@ -20,6 +20,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.simpleflashcard.user.User;
+import com.simpleflashcard.user.UserRepository;
 import com.simpleflashcard.user.UserService;
 
 /**
@@ -35,17 +37,24 @@ public class DevLoginConfig {
     public static class DevLoginController {
 
         private final UserService users;
+        private final UserRepository repo;
         private final HttpSessionSecurityContextRepository contexts = new HttpSessionSecurityContextRepository();
 
-        public DevLoginController(UserService users) {
+        public DevLoginController(UserService users, UserRepository repo) {
             this.users = users;
+            this.repo = repo;
         }
 
         @GetMapping("/dev/login")
         public void login(@RequestParam String sub, @RequestParam(defaultValue = "Dev User") String name,
+                @RequestParam(defaultValue = "false") boolean admin,
                 HttpServletRequest request, HttpServletResponse response) throws IOException {
             String email = sub + "@example.com";
-            users.recordLogin(sub, email, name, null);
+            User user = users.recordLogin(sub, email, name, null);
+            if (admin) {
+                user.setRole(User.Role.ADMIN);
+                repo.save(user);
+            }
             OidcIdToken token = OidcIdToken.withTokenValue("dev-token").subject(sub).claim("email", email)
                     .claim("name", name).issuedAt(Instant.now()).expiresAt(Instant.now().plusSeconds(3600)).build();
             DefaultOidcUser principal = new DefaultOidcUser(List.of(new SimpleGrantedAuthority("ROLE_USER")), token,

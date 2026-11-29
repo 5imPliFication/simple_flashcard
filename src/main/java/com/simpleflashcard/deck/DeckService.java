@@ -19,6 +19,10 @@ import java.util.stream.Collectors;
 
 import org.bson.types.ObjectId;
 
+import com.mongodb.client.model.Filters;
+import com.mongodb.client.model.Updates;
+
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Collation;
@@ -47,18 +51,20 @@ public class DeckService {
 
     /** Keeps a deck comfortably under MongoDB's 16 MB document limit. */
     static final int MAX_TOTAL_CHARS = 1_000_000;
-    private static final int PREVIEW_CARDS = 4;
+    public static final int PREVIEW_CARDS = 4;
     private static final int MAX_EXPORT = 2000;
     private static final Pattern CARD_ID = Pattern.compile("^[A-Za-z0-9_-]{1,32}$");
     private static final Pattern TAG = Pattern.compile("^[\\p{L}\\p{N}][\\p{L}\\p{N}-]{0,29}$");
-    private static final Pattern REGEX_SPECIALS = Pattern.compile("[.*+?^${}()|\\[\\]\\\\/]");
+    public static final Pattern REGEX_SPECIALS = Pattern.compile("[.*+?^${}()|\\[\\]\\\\/]");
     private static final String ALPHABET = "abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
     private final MongoTemplate mongo;
+    private final ApplicationEventPublisher events;
     private final SecureRandom random = new SecureRandom();
 
-    public DeckService(MongoTemplate mongo) {
+    public DeckService(MongoTemplate mongo, ApplicationEventPublisher events) {
         this.mongo = mongo;
+        this.events = events;
     }
 
     // ---------- reads ----------
@@ -107,9 +113,34 @@ public class DeckService {
         return where("ownerId").is(ownerId).and("visibility").is(Visibility.PUBLIC).and("moderation.hidden").ne(true);
     }
 
+    /** {@code viewer} is null for guests. */
     public DeckView get(User viewer, String id) {
         Deck deck = readable(viewer, id);
-        return view(deck, viewer, progressFor(viewer, List.of(deck.getId())).get(deck.getId()));
+        DeckProgress progress = viewer == null ? null : progressFor(viewer, List.of(deck.getId())).get(deck.getId());
+        return view(deck, viewer, progress);
+    }
+
+    /** The deck a share link points at: public and not hidden, or the viewer's own. */
+    public Deck byShareId(User viewer, String shareId) {
+        Deck deck = shareId != null && shareId.matches("^[A-Za-z0-9]{1,20}$")
+                ? mongo.findOne(query(where("shareId").is(shareId)), Deck.class) : null;
+        if (deck == null || !(deck.isPubliclyVisible() || (viewer != null && deck.isOwnedBy(viewer.getId())))) {
+            throw ApiException.notFound("Deck");
+        }
+        return deck;
+    }
+
+    /** Decks by id for lists (bookmarks), with only the first few cards loaded. Unreadable ones are skipped. */
+    public Map<String, DeckSummary> summaries(User viewer, Collection<String> ids) {
+        if (ids.isEmpty()) {
+            return Map.of();
+        }
+        Query q = query(where("id").in(ids));
+        q.fields().slice("cards", PREVIEW_CARDS);
+        Map<String, DeckProgress> progress = progressFor(viewer, List.copyOf(ids));
+        return mongo.find(q, Deck.class).stream()
+                .filter(d -> d.isOwnedBy(viewer.getId()) || d.isPubliclyVisible())
+                .collect(Collectors.toMap(Deck::getId, d -> summary(d, ProgressView.of(progress.get(d.getId())))));
     }
 
     public ExportResponse export(User user) {
@@ -160,6 +191,45 @@ public class DeckService {
         removeStudyData(List.of(deck.getId()));
     }
 
+    /** A private copy in the user's own decks. Copying someone else's deck counts towards its "copies". */
+    public DeckView copy(User user, String id) {
+        Deck source = readable(user, id);
+        boolean own = source.isOwnedBy(user.getId());
+        Instant now = Instant.now();
+        Deck copy = new Deck();
+        copy.setOwnerId(user.getId());
+        copy.setOwner(new Deck.Owner(user.getHandle(), user.getName(), user.getAvatarUrl()));
+        copy.setShareId(randomShareId());
+        copy.setVisibility(Visibility.PRIVATE);
+        String title = own ? source.getTitle() + " (copy)" : source.getTitle();
+        copy.setTitle(title.length() > 120 ? title.substring(0, 120) : title);
+        copy.setDescription(source.getDescription());
+        copy.setTags(new ArrayList<>(source.getTags()));
+        copy.setCards(new ArrayList<>(source.getCards()));
+        copy.setCardCount(source.getCardCount());
+        copy.setCreatedAt(now);
+        copy.setUpdatedAt(now);
+        if (!own) {
+            copy.setCopiedFrom(new Deck.CopiedFrom(source.getId(), source.getShareId(), source.getOwner().handle()));
+            bumpStat(source.getId(), "stats.copies", 1);
+        }
+        return view(mongo.insert(copy), user, null);
+    }
+
+    /**
+     * Counters and moderation flags go straight to the collection: MongoTemplate.update*(…, Deck.class) would
+     * bump the deck's @Version and make the owner's next edit fail with a conflict.
+     */
+    public void bumpStat(String deckId, String field, int delta) {
+        if (delta != 0 && ObjectId.isValid(deckId)) {
+            mongo.getCollection("decks").updateOne(Filters.eq("_id", new ObjectId(deckId)), Updates.inc(field, delta));
+        }
+    }
+
+    public void setRaw(String deckId, String field, Object value) {
+        mongo.getCollection("decks").updateOne(Filters.eq("_id", new ObjectId(deckId)), Updates.set(field, value));
+    }
+
     /** For account deletion: the user's decks, and everyone's progress and study sessions on them. */
     public void deleteAllOwnedBy(User user) {
         Query owned = query(where("ownerId").is(user.getId()));
@@ -175,6 +245,11 @@ public class DeckService {
         }
         mongo.remove(query(where("deckId").in(deckIds)), DeckProgress.class);
         mongo.remove(query(where("deckId").in(deckIds)), StudySession.class);
+        events.publishEvent(new DecksDeleted(deckIds));
+    }
+
+    /** Lets other features (likes, bookmarks, reports, views) clean up after deleted decks. */
+    public record DecksDeleted(List<String> deckIds) {
     }
 
     /** Drops per-card stats for cards that were removed from the deck, so "known" counts stay right. */
@@ -191,10 +266,15 @@ public class DeckService {
 
     // ---------- helpers ----------
 
-    /** Owner, or anyone if the deck is public and not hidden by moderation. Otherwise 404, never 403. */
+    /**
+     * Owner, or anyone (guests too, as null) if the deck is public and not hidden by moderation.
+     * Admins can also open hidden public decks, to review reports. Otherwise 404, never 403.
+     */
     public Deck readable(User viewer, String id) {
         Deck deck = findById(id);
-        if (deck.isOwnedBy(viewer.getId()) || deck.isPubliclyVisible()) {
+        boolean owner = viewer != null && deck.isOwnedBy(viewer.getId());
+        boolean admin = viewer != null && viewer.getRole() == User.Role.ADMIN && deck.getVisibility() == Visibility.PUBLIC;
+        if (owner || deck.isPubliclyVisible() || admin) {
             return deck;
         }
         throw ApiException.notFound("Deck");
@@ -324,17 +404,22 @@ public class DeckService {
         return primary.and(Sort.by(Sort.Direction.DESC, "id")); // stable order across pages
     }
 
-    private static DeckSummary summary(Deck d, ProgressView progress) {
+    /** For lists where the viewer's own progress isn't shown (profiles, explore): pass null. */
+    public static DeckSummary summary(Deck d, ProgressView progress) {
         return new DeckSummary(d.getId(), d.getTitle(), d.getDescription(), d.getTags(), d.getVisibility(),
                 d.getCardCount(), d.getCards().stream().map(Deck.Card::term).toList(),
                 progress == null ? null : progress.bestTestPct(),
                 progress == null ? null : Math.min(progress.known(), d.getCardCount()),
+                d.getOwner() == null ? null : d.getOwner().handle(),
+                d.getStats() == null ? 0 : d.getStats().likes(),
                 d.getUpdatedAt());
     }
 
     private static DeckView view(Deck d, User viewer, DeckProgress progress) {
         return new DeckView(d.getId(), d.getTitle(), d.getDescription(), d.getTags(), d.getVisibility(),
                 d.getShareId(), d.getCards(), d.getCardCount(), d.getOwner(), d.getStats(), d.getVersion(),
-                d.getCreatedAt(), d.getUpdatedAt(), d.isOwnedBy(viewer.getId()), ProgressView.of(progress));
+                d.getCreatedAt(), d.getUpdatedAt(), viewer != null && d.isOwnedBy(viewer.getId()),
+                ProgressView.of(progress), d.getModeration() != null && d.getModeration().hidden(),
+                d.getCopiedFrom(), null, null);
     }
 }

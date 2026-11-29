@@ -57,12 +57,26 @@ public final class DeckDtos {
     /** {@code bestTestPct} and {@code known} are the viewer's own progress (null on other people's lists). */
     public record DeckSummary(String id, String title, String description, List<String> tags,
             Visibility visibility, int cardCount, List<String> preview, Integer bestTestPct, Integer known,
-            Instant updatedAt) {
+            String ownerHandle, long likes, Instant updatedAt) {
     }
 
+    /**
+     * {@code liked}/{@code bookmarked} are the viewer's own, and null for guests.
+     * {@code hidden} means a moderator hid it; only the owner (and admins) can still open it.
+     */
     public record DeckView(String id, String title, String description, List<String> tags, Visibility visibility,
             String shareId, List<Deck.Card> cards, int cardCount, Deck.Owner owner, Deck.Stats stats, Long version,
-            Instant createdAt, Instant updatedAt, boolean mine, ProgressView progress) {
+            Instant createdAt, Instant updatedAt, boolean mine, ProgressView progress, boolean hidden,
+            Deck.CopiedFrom copiedFrom, Boolean liked, Boolean bookmarked) {
+
+        public DeckView withViewer(boolean liked, boolean bookmarked) {
+            return new DeckView(id, title, description, tags, visibility, shareId, cards, cardCount, owner, stats,
+                    version, createdAt, updatedAt, mine, progress, hidden, copiedFrom, liked, bookmarked);
+        }
+    }
+
+    /** What a share link points at. */
+    public record DeckRef(String id) {
     }
 
     public record BulkResult(int created, List<String> ids) {

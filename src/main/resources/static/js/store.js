@@ -121,6 +121,7 @@ window.Store = (() => {
     }
   }
   const studyKey = (id, mode) => `${id}:${mode}`;
+  const isLocal = (id) => local.decks.some((d) => d.id === id);
   const findLocal = (id) => {
     const d = local.decks.find((x) => x.id === id);
     if (!d) throw new ApiError(404, { code: 'not-found', detail: 'Deck not found.' });
@@ -148,7 +149,17 @@ window.Store = (() => {
         page, size, totalItems: decks.length, totalPages: Math.ceil(decks.length / size),
       };
     },
-    async get(id) { return localDeck(findLocal(id)); },
+    async get(id) {
+      if (isLocal(id) || !session.online) return localDeck(findLocal(id));
+      // Someone's public deck, opened by a guest (from a profile or share link): read-only, progress isn't kept.
+      return { ...fromApi(await api(deckPath(id))), remote: true };
+    },
+    /** Guests copy a public deck into this browser. */
+    async copy(id) {
+      const d = await this.get(id);
+      return this.create({ title: d.title, description: d.description, tags: d.tags,
+        cards: d.cards.map(({ term, definition }) => ({ term, definition })) });
+    },
     async create(input) {
       const d = makeLocal(input);
       local.decks.push(d);
@@ -182,8 +193,9 @@ window.Store = (() => {
     },
     async exportAll() { return clone(local.decks); },
     async recordTest(id, correct, total, answers) {
-      const d = findLocal(id);
       const pct = Math.round((correct / total) * 100);
+      if (!isLocal(id)) return { bestTestPct: pct, lastTestPct: pct, cards: {} };
+      const d = findLocal(id);
       d.best = Math.max(d.best ?? 0, pct);
       d.lastScore = pct;
       addLocalAnswers(d, answers);
@@ -191,6 +203,7 @@ window.Store = (() => {
       return { bestTestPct: d.best, lastTestPct: pct, cards: clone(d.cardStats) };
     },
     async recordAnswers(id, answers) {
+      if (!isLocal(id)) return { cards: {} };
       const d = findLocal(id);
       addLocalAnswers(d, answers);
       persist();
@@ -201,6 +214,7 @@ window.Store = (() => {
       return s && !s.finished ? clone(s) : null;
     },
     async saveStudy(id, mode, body) {
+      if (!isLocal(id)) return;
       const d = findLocal(id);
       addLocalAnswers(d, body.answers);
       local.study[studyKey(id, mode)] = { deckId: id, mode, state: body.state, done: body.done, total: body.total,
@@ -250,7 +264,8 @@ window.Store = (() => {
       for (let i = 0; i < decks.length; i += 50) {
         const chunk = decks.slice(i, i + 50).map((d) => ({
           title: String(d.title || 'Untitled deck').slice(0, 120), description: String(d.description || '').slice(0, 300),
-          tags: (d.tags || []).slice(0, 10), cards: d.cards.map(({ term, definition }) => ({ term, definition })),
+          tags: (d.tags || []).slice(0, 10), visibility: d.visibility,
+          cards: d.cards.map(({ term, definition }) => ({ term, definition })),
         }));
         created += (await api('/api/decks/bulk', { method: 'POST', body: { decks: chunk } })).created;
       }
@@ -270,6 +285,11 @@ window.Store = (() => {
     async discardStudy(id, mode) { await api(`${deckPath(id)}/study/${mode}`, { method: 'DELETE' }); },
     recentStudy: (limit = 3) => api(`/api/me/study?limit=${limit}`),
     stats: () => api('/api/me/stats'),
+    like: (id, on) => api(`${deckPath(id)}/like`, { method: on ? 'PUT' : 'DELETE' }),
+    bookmark: (id, on) => api(`${deckPath(id)}/bookmark`, { method: on ? 'PUT' : 'DELETE' }),
+    async copy(id) { return fromApi(await api(`${deckPath(id)}/copy`, { method: 'POST' })); },
+    report: (id, body) => api(`${deckPath(id)}/reports`, { method: 'POST', body }),
+    bookmarks: (page = 0, size = 20) => api(`/api/me/bookmarks?page=${page}&size=${size}`),
   };
 
   /* =============== session =============== */
@@ -327,6 +347,16 @@ window.Store = (() => {
       location.href = '/';
     },
     checkHandle: (h) => api(`/api/handles/${encodeURIComponent(h)}/availability`),
+    /** Public decks: { q, tag, sort: relevant|popular|new, length: any|short|medium|long, page, size }. */
+    explore: (params) => api(`/api/explore?${qs(params)}`),
+    exploreTags: (limit = 16) => api(`/api/explore/tags?limit=${limit}`),
+    resolveShare: (shareId) => api(`/api/d/${encodeURIComponent(shareId)}`),
+    shareUrl: (shareId) => `${location.origin}/d/${shareId}`,
+    admin: {
+      reports: (status = 'open', page = 0) => api(`/api/admin/reports?status=${status}&page=${page}&size=20`),
+      setHidden: (deckId, hidden) => api(`/api/admin/decks/${encodeURIComponent(deckId)}/hidden`, { method: 'PUT', body: { hidden } }),
+      dismiss: (reportId) => api(`/api/admin/reports/${encodeURIComponent(reportId)}/dismiss`, { method: 'POST' }),
+    },
     async setHandle(handle) {
       session.me = await api('/api/me/handle', { method: 'PUT', body: { handle } });
       return session.me;

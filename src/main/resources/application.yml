@@ -38,6 +38,10 @@ app:
     # Must be true in production (HTTPS).
     secure-cookie: ${SECURE_COOKIE:false}
     timeout: 30d
+  search:
+    # Set ATLAS_SEARCH=true once the search index exists (docs/SETUP.md, step 4).
+    atlas: ${ATLAS_SEARCH:false}
+    index: ${ATLAS_SEARCH_INDEX:decks_search}
 
 logging:
   level:

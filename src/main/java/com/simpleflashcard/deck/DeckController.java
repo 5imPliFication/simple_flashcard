@@ -2,6 +2,7 @@ package com.simpleflashcard.deck;
 
 import java.net.URI;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
 import org.springframework.http.ResponseEntity;
@@ -23,6 +24,8 @@ import com.simpleflashcard.deck.DeckDtos.BulkResult;
 import com.simpleflashcard.deck.DeckDtos.DeckInput;
 import com.simpleflashcard.deck.DeckDtos.DeckSummary;
 import com.simpleflashcard.deck.DeckDtos.DeckView;
+import com.simpleflashcard.social.SocialService;
+import com.simpleflashcard.social.ViewCounter;
 import com.simpleflashcard.user.CurrentUser;
 import com.simpleflashcard.user.User;
 
@@ -32,10 +35,14 @@ public class DeckController {
 
     private final DeckService decks;
     private final CurrentUser currentUser;
+    private final SocialService social;
+    private final ViewCounter views;
 
-    public DeckController(DeckService decks, CurrentUser currentUser) {
+    public DeckController(DeckService decks, CurrentUser currentUser, SocialService social, ViewCounter views) {
         this.decks = decks;
         this.currentUser = currentUser;
+        this.social = social;
+        this.views = views;
     }
 
     /** My decks: {@code ?q=} searches title, description and exact tag; {@code sort=updated|created|title}. */
@@ -63,9 +70,25 @@ public class DeckController {
         return ResponseEntity.status(201).body(decks.createMany(currentUser.requireWithHandle(principal), request.decks()));
     }
 
+    /** Readable without signing in when the deck is public. Counts a view for anyone but the owner. */
     @GetMapping("/decks/{id}")
-    public DeckView get(@AuthenticationPrincipal OidcUser principal, @PathVariable String id) {
-        return decks.get(currentUser.requireWithHandle(principal), id);
+    public DeckView get(@AuthenticationPrincipal OidcUser principal, @PathVariable String id,
+            HttpServletRequest request) {
+        User viewer = currentUser.find(principal).orElse(null);
+        DeckView view = decks.get(viewer, id);
+        if (viewer != null && !view.mine()) {
+            boolean[] flags = social.flags(viewer, view.id());
+            view = view.withViewer(flags[0], flags[1]);
+        }
+        views.record(view, viewer, request);
+        return view;
+    }
+
+    /** A private copy in your own decks. */
+    @PostMapping("/decks/{id}/copy")
+    public ResponseEntity<DeckView> copy(@AuthenticationPrincipal OidcUser principal, @PathVariable String id) {
+        DeckView copy = decks.copy(currentUser.requireWithHandle(principal), id);
+        return ResponseEntity.created(URI.create("/api/decks/" + copy.id())).body(copy);
     }
 
     @PutMapping("/decks/{id}")

@@ -1,0 +1,512 @@
+{
+  "app": "simple-flashcard",
+  "version": 1,
+  "decks": [
+    {
+      "title": "JLPT N4 kanji · Unit 13",
+      "description": "26 kanji: the unit 13 list (17) plus 9 more from N4. Hán Việt, nghĩa, On/Kun và ví dụ.",
+      "tags": [
+        "kanji",
+        "jlpt-n4",
+        "japanese",
+        "tiếng-nhật"
+      ],
+      "visibility": "PUBLIC",
+      "cards": [
+        {
+          "term": "半",
+          "definition": "BÁN · Một nửa\nOn: ハン · Kun: なか\n3時＿：さんじはん (ba giờ rưỡi)\n＿分：はんぶん (một nửa, 1/2)"
+        },
+        {
+          "term": "授",
+          "definition": "THỤ · Truyền thụ\nOn: ジュ · Kun: さず（さず.ける、さず.かる）\n＿業：じゅぎょう (tiết học, giờ học)\n教＿：きょうじゅ (giáo sư)"
+        },
+        {
+          "term": "業",
+          "definition": "NGHIỆP · Nghề nghiệp\nOn: ギョウ、ゴウ · Kun: わざ\n授＿：じゅぎょう (tiết học, giờ học)\n卒＿：そつぎょう (tốt nghiệp)"
+        },
+        {
+          "term": "図",
+          "definition": "ĐỒ · Bản đồ\nOn: ト、ズ · Kun: え、はか（はか.る）\n地＿：ちず (bản đồ)\n＿書館：としょかん (thư viện)"
+        },
+        {
+          "term": "研",
+          "definition": "NGHIÊN · Mài giũa\nOn: ケン、ク · Kun: と（と.ぐ）\n＿究：けんきゅう (nghiên cứu)\n＿究室：けんきゅうしつ (phòng nghiên cứu)"
+        },
+        {
+          "term": "究",
+          "definition": "CỨU · Nghiên cứu\nOn: キュウ · Kun: きわ（きわ.める）\n研＿：けんきゅう (nghiên cứu))\n＿める：きわめる (đào sâu, đi sâu tìm hiểu)"
+        },
+        {
+          "term": "室",
+          "definition": "THẤT · Căn phòng\nOn: シツ · Kun: むろ\n教＿：きょうしつ (phòng học)\n研究＿：けんきゅうしつ (phòng nghiên cứu)"
+        },
+        {
+          "term": "実",
+          "definition": "THỰC · Sự thực\nOn: ジツ、シツ · Kun: み、みの（みのり、みの.る）、まこと\n＿は：じつは (thực ra thì)\n＿：み (quả)"
+        },
+        {
+          "term": "験",
+          "definition": "NGHIỆM · Thí nghiệm, Kinh nghiệm\nOn: ケン、ゲン · Kun: しるし\n試＿：しけん (kỳ thi)\n経＿：けいけん (kinh nghiệm)"
+        },
+        {
+          "term": "発",
+          "definition": "PHÁT · Xuất phát, Phát triển\nOn: ハツ、パツ、ハッ\n出＿：しゅっぱつ (xuất phát)\n＿展：はってん (phát triển)"
+        },
+        {
+          "term": "表",
+          "definition": "BIỂU · Phát biểu, Bảng biểu\nOn: ヒョウ、ビョウ · Kun: おもて、あらわ（あらわ.す、あらわ.れる）\n発＿：はっぴょう (phát biểu)\n＿：ひょう (bảng biểu)／*おもて (mặt trước)"
+        },
+        {
+          "term": "準",
+          "definition": "CHUẨN · Quy chuẩn\nOn: ジュン · Kun: じゅん（じゅん.じる、じゅん.ずる）、なぞら（なぞら.える）\n＿備：じゅんび (chuẩn bị)\n標＿：ひょうじゅん (tiêu chuẩn)"
+        },
+        {
+          "term": "備",
+          "definition": "BỊ · Dự sẵn\nOn: ビ · Kun: そな（そな.える、そな.わる）、つぶさ（つぶさ.に）\n予＿：よび (dự bị)\n＿えます：そなえます (chuẩn bị)"
+        },
+        {
+          "term": "始",
+          "definition": "THỦY / THÍ · Mới, trước\nOn: シ · Kun: はじ（はじ.める、はじ.まる）\n＿めます：はじめます (bắt đầu~)\n＿まります：はじまります (~ được bắt đầu)"
+        },
+        {
+          "term": "終",
+          "definition": "CHUNG · Hết, Kết cục\nOn: シュウ · Kun: お（お.わる、お.える）\n始＿：ししゅう (từ đầu tới cuối)\n＿わります：おわります (kết thúc, hết)"
+        },
+        {
+          "term": "暗",
+          "definition": "ÁM · Tối\nOn: アン · Kun: くら（くら.い）\n＿い：くらい (tối)\n＿証番号：あんしょうばんごう (mật khẩu, password)"
+        },
+        {
+          "term": "遅",
+          "definition": "TRÌ · Chậm trễ\nOn: チ · Kun: おく（おく.れる）、おそ（おそ.い）\n＿い：おそい (chậm)\n＿れます：おくれます (trễ, muộn)"
+        },
+        {
+          "term": "開",
+          "definition": "KHAI · Mở\nOn: カイ · Kun: ひら（ひら.く、ひら.ける）、あ（あ.く、あ.ける）\n＿きます：ひらきます (mở, tổ chức)\n＿始します：かいしします (bắt đầu)"
+        },
+        {
+          "term": "集",
+          "definition": "TẬP · Tập trung, Tập hợp\nOn: シュウ · Kun: あつ（あつ.まる、あつ.める）\n＿めます：あつめます (tập trung, gom, thu thập)\n＿合：しゅうごう (tập hợp)"
+        },
+        {
+          "term": "夕",
+          "definition": "TỊCH · Chiều tà\nOn: セキ · Kun: ゆう\n＿方：ゆうがた (hoàng hôn)\n＿食：ゆうしょく (bữa tối)"
+        },
+        {
+          "term": "昼",
+          "definition": "NOÃN · Buổi trưa\nOn: チュウ · Kun: ひる\n＿ごはん：ひるごはん (bữa trưa)\n＿休み：ひるやすみ (nghỉ trưa)"
+        },
+        {
+          "term": "飯",
+          "definition": "PHẠN · Cơm\nOn: ハン · Kun: めし\nご＿：ごはん (cơm)\n朝ご＿：あさごはん (bữa sáng)"
+        },
+        {
+          "term": "堂",
+          "definition": "ĐƯỜNG · Gian nhà chính giữa\nOn: トウ\n食＿：しょくどう (nhà ăn)\n講＿：こうどう (giảng đường)"
+        },
+        {
+          "term": "肉",
+          "definition": "NHỤC · Thịt\nOn: ニク\n＿：にく (thịt)\n牛＿：ぎゅうにく (thịt bò)"
+        },
+        {
+          "term": "服",
+          "definition": "PHỤC · Trang phục\nOn: フク\n＿：ふく (quần áo)\n洋＿：ようふく(đồ tây âu)"
+        },
+        {
+          "term": "薬",
+          "definition": "DƯỢC · Thuốc\nOn: ヤク · Kun: くすり\n＿：くすり (thuốc)\n＿局：やっきょく (nhà thuốc)"
+        }
+      ]
+    },
+    {
+      "title": "JLPT N4 kanji · Unit 14",
+      "description": "18 kanji: the unit 14 list (15) plus 3 more from N4. Hán Việt, nghĩa, On/Kun và ví dụ.",
+      "tags": [
+        "kanji",
+        "jlpt-n4",
+        "japanese",
+        "tiếng-nhật"
+      ],
+      "visibility": "PUBLIC",
+      "cards": [
+        {
+          "term": "音",
+          "definition": "ÂM · Âm thanh\nOn: オン、イン · Kun: おと、ね\n＿楽：おんがく (âm nhạc)\n発＿：はつおん (phát âm)"
+        },
+        {
+          "term": "映",
+          "definition": "ÁNH · Hình ảnh\nOn: エイ · Kun: うつ（うつ.る、うつ.す）、は（は.える）\n＿画：えいが (phim ảnh)\n＿ります：うつります (phản chiếu)"
+        },
+        {
+          "term": "画",
+          "definition": "HOẠ / HOẠCH · Vẽ\nOn: ガ、ガク、エ、カイ · Kun: えが（えが.く）、かく（かく.する）、はか（はか.る）\n＿像：がぞう (hình ảnh)\n＿面：がめん (màn hình)"
+        },
+        {
+          "term": "趣",
+          "definition": "THÚ / XÚC · Hứng thú\nOn: シュ · Kun: おもむ（おもむ.き、おもむ.く）\n＿味：しゅみ (sở thích)\n＿：おもむき (sắc thái)"
+        },
+        {
+          "term": "味",
+          "definition": "VỊ · Vị\nOn: ミ · Kun: あじ（あじ.わう）\n＿：あじ (vị)\n意＿：いみ (ý nghĩa)"
+        },
+        {
+          "term": "写",
+          "definition": "TẢ · Miêu tả\nOn: シャ、ジャ · Kun: うつ（うつ.す、うつ.る、うつ.し）\n＿真：しゃしん (bức ảnh)\n＿ります：うつります (được chiếu, phản chiếu)"
+        },
+        {
+          "term": "真",
+          "definition": "CHÂN · Chân thực\nOn: シン · Kun: ま、まこと\n＿実：しんじつ (chân thực)\n＿っ白：まっしろ (trắng xóa)"
+        },
+        {
+          "term": "結",
+          "definition": "KẾT · Buộc, Kết nối\nOn: ケツ、ケチ · Kun: むす（むす.ぶ）\n＿婚：けっこん (kết hôn)\n＿びます：むすびます (kết nối)"
+        },
+        {
+          "term": "婚",
+          "definition": "HÔN · Hôn ước\nOn: コン\n離＿：りこん (li hôn)\n＿約：こんやく (hôn ước)"
+        },
+        {
+          "term": "旅",
+          "definition": "LỮ · Lữ hành\nOn: リョ · Kun: たび\n＿行：りょこう (lữ hành)\n＿：たび (chuyến đi)"
+        },
+        {
+          "term": "妻",
+          "definition": "THÊ / THẾ · Vợ\nOn: サイ · Kun: つま\n＿：つま (vợ tôi)\n夫＿：ふさい (vợ chồng)"
+        },
+        {
+          "term": "曲",
+          "definition": "KHÚC · Cong, Khúc nhạc\nOn: キョク · Kun: ま（ま.がる、ま.げる）\n＿：きょく (ca khúc)\n＿がります：まがります (uốn cong, rẽ)"
+        },
+        {
+          "term": "当",
+          "definition": "ĐƯƠNG / ĐANG / ĐÁNG · Đương nhiên\nOn: トウ · Kun: あ（あ.たる、あ.たり、あ.てる）\n＿たります：あたります (trúng)\n＿然：とうぜん (đương nhiên)"
+        },
+        {
+          "term": "飲",
+          "definition": "ẨM · Uống\nOn: イン、オン · Kun: の（の.む、の.み）\n＿みます：のみます (uống)\n＿食：いんしょく (ăn uống)"
+        },
+        {
+          "term": "習",
+          "definition": "TẬP · Học đi học lại\nOn: シュウ、ジュ · Kun: なら（なら.う、なら.い）\n＿います：ならいます (học)\n自＿：じしゅう (tự học)"
+        },
+        {
+          "term": "員",
+          "definition": "VIÊN / VÂN · Nhân viên, Thành viên\nOn: イン\n会社＿：かいしゃいん (nhân viên công ty)\n銀行＿：ぎんこういん (nhân viên ngân hàng)"
+        },
+        {
+          "term": "心",
+          "definition": "TÂM · Trái tim\nOn: シン · Kun: こころ\n＿：こころ (trái tim)\n＿臓：しんぞう (quả tim)"
+        },
+        {
+          "term": "働",
+          "definition": "ĐỘNG · Lao động, Làm việc\nOn: ドウ · Kun: はたら（はたら.く）\n＿きます：はたらきます (làm việc)\n労＿：ろうどう (lao động)"
+        }
+      ]
+    },
+    {
+      "title": "JLPT N4 kanji · Unit 15",
+      "description": "17 kanji: the unit 15 list (13) plus 4 more from N4. Hán Việt, nghĩa, On/Kun và ví dụ.",
+      "tags": [
+        "kanji",
+        "jlpt-n4",
+        "japanese",
+        "tiếng-nhật"
+      ],
+      "visibility": "PUBLIC",
+      "cards": [
+        {
+          "term": "専",
+          "definition": "CHUYÊN · Chuyên môn, chuyên gia\nOn: セン · Kun: もっぱ（もっぱ.ら）\n＿門：せんもん (chuyên môn)\n＿門家：せんもんか (chuyên gia)"
+        },
+        {
+          "term": "門",
+          "definition": "MÔN · Cổng\nOn: モン · Kun: かど、と\n＿：もん (cổng)\n専＿：せんもん (chuyên môn)"
+        },
+        {
+          "term": "工",
+          "definition": "CÔNG · Công nghiệp\nOn: コウ\n＿業：こうぎょう (công nghiệp)\n＿学部：こうがくぶ (khoa kỹ thuật)"
+        },
+        {
+          "term": "部",
+          "definition": "BỘ · Phòng ban, Câu lạc bộ\nOn: ブ · Kun: べ\n工学＿：こうがくぶ (khoa kỹ thuật)\nテニス＿：テニスぶ (câu lạc bộ tennis)"
+        },
+        {
+          "term": "卒",
+          "definition": "TỐT · Tốt nghiệp\nOn: ソツ · Kun: そっ（そっ.する）\n＿業：そつぎょう (tốt nghiệp)\n＿業生：そつぎょうせい (sinh viên tốt nghiệp)"
+        },
+        {
+          "term": "院",
+          "definition": "VIỆN · Khu nhà có tường bao quanh\nOn: イン\n病＿：びょういん (bệnh viện)\n大学＿：だいがくいん (cao học)"
+        },
+        {
+          "term": "言",
+          "definition": "NGÔN · Nói\nOn: ゴン、ゲン · Kun: い（い.う）、こと\n＿語：げんご (ngôn ngữ)\n＿います：いいます (nói)"
+        },
+        {
+          "term": "理",
+          "definition": "LÝ · Lý do, Lý giải\nOn: リ · Kun: ことわり\n＿由：りゆう (lý do)\n＿解：りかい (lý giải/hiểu được)"
+        },
+        {
+          "term": "解",
+          "definition": "GIẢI · Cởi, gỡ ra\nOn: カイ · Kun: と（と.く、と.かす、と.ける）\n＿きます：ときます (tháo gỡ/giải quyết)\n理＿：りかい (lý giải/hiểu)"
+        },
+        {
+          "term": "進",
+          "definition": "TIẾN · Tiến lên\nOn: シン · Kun: すす（すす.む、すす.める）\n＿みます：すすみます (tiến lên/tiến triển)\n＿学：しんがく (học lên, học tiếp)"
+        },
+        {
+          "term": "性",
+          "definition": "TÍNH · Tính cách, Giới tính\nOn: セイ、ショウ\n＿格：せいかく (tính cách)\n＿別：せいべつ (giới tính)"
+        },
+        {
+          "term": "決",
+          "definition": "QUYẾT · Nhất quyết, Quyết liệt\nOn: ケッ、ケツ · Kun: き（き.める、き.まる）\n＿めます：きめます (quyết định)\n＿心：けっしん (quyết tâm)"
+        },
+        {
+          "term": "続",
+          "definition": "TIẾP · Tiếp tục\nOn: ゾク · Kun: つづ（つづ.く、つづ.ける）\n＿けます：つづけます (tiếp diễn, tiếp tục)\n手＿き ：てつづき (thủ tục)"
+        },
+        {
+          "term": "建",
+          "definition": "KIẾN · Dựng lên\nOn: ケン · Kun: た（た.てる、た.つ）\n＿てます：たてます (xây dựng)\n＿物：たてもの (tòa nhà)"
+        },
+        {
+          "term": "考",
+          "definition": "KHẢO · Khảo xét\nOn: コウ · Kun: かんが（かんが.える、かんが.え）\n＿えます：かんがえます (suy nghĩ)\n参＿：さんこう (tham khảo)"
+        },
+        {
+          "term": "合",
+          "definition": "HỢP · Góp lại\nOn: ゴウ · Kun: あ（あ.う、あ.わせる）\n＿います：あいます (hợp)\n集＿：しゅうごう (tập hợp/thu thập)"
+        },
+        {
+          "term": "試",
+          "definition": "THÍ · Thử\nOn: シ · Kun: こころ（こころ.みる）、ため（ため.す）\n＿験：しけん (kiểm tra)\n＿します：ためします (thử)"
+        }
+      ]
+    },
+    {
+      "title": "JLPT N4 kanji · Unit 16",
+      "description": "15 kanji: the unit 16 list (12) plus 3 more from N4. Hán Việt, nghĩa, On/Kun và ví dụ.",
+      "tags": [
+        "kanji",
+        "jlpt-n4",
+        "japanese",
+        "tiếng-nhật"
+      ],
+      "visibility": "PUBLIC",
+      "cards": [
+        {
+          "term": "系",
+          "definition": "HỆ · Hệ thống\nOn: ケイ、ゲイ\n中国＿：ちゅうごくけい (gốc Hoa)\n日＿企業：にっけいきぎょう (doanh nghiệp Nhật Bản)"
+        },
+        {
+          "term": "私",
+          "definition": "TƯ · Riêng tư\nOn: シ · Kun: わたくし、わたし\n＿：わたし・わたくし (tôi)\n＿立：しりつ (tư lập)"
+        },
+        {
+          "term": "立",
+          "definition": "LẬP · Đứng, Thành lập\nOn: リツ · Kun: た（た.つ、た.てる）\n私＿：しりつ (tư lập)\n＿ちます：たちます (đứng)"
+        },
+        {
+          "term": "漢",
+          "definition": "HÁN · Chữ Hán\nOn: カン\n＿字：かんじ (Hán tự)\n＿和辞典：かんわじてん (từ điển Hán Nhật)"
+        },
+        {
+          "term": "字",
+          "definition": "TỰ · Chữ\nOn: ジ · Kun: あざ\n文＿：もじ (chữ)\n＿幕：じまく (phụ đề/ sub)"
+        },
+        {
+          "term": "意",
+          "definition": "Ý · ý chí\nOn: イ\n＿味：いみ (ý nghĩa)\n＿見：いけん (ý kiến)"
+        },
+        {
+          "term": "料",
+          "definition": "LIÊU · Đo lường, Nguyên liệu\nOn: リョウ\n＿理：りょうり (món ăn)\n材＿：ざいりょう (nguyên liệu)"
+        },
+        {
+          "term": "最",
+          "definition": "TỐI · Nhất\nOn: サイ · Kun: もっと（もっと.も）\n＿初：さいしょ (đầu tiên)\n＿近：さいきん (dạo gần đây)"
+        },
+        {
+          "term": "方",
+          "definition": "PHƯƠNG · Phương pháp, Phương hướng\nOn: ホウ · Kun: かた、がた\n読み＿：よみかた (cách đọc)\n＿法：ほうほう (phương pháp)"
+        },
+        {
+          "term": "何",
+          "definition": "HÀ · Sao, gì\nOn: カ · Kun: なに、なん\n＿：なに・なん (cái gì)\n＿人：なんにん (mấy người)"
+        },
+        {
+          "term": "前",
+          "definition": "TIỀN · Trước\nOn: ゼン · Kun: まえ\n＿：まえ (trước)\n午＿：ごぜん (buổi sáng)"
+        },
+        {
+          "term": "得",
+          "definition": "ĐẮC · Được\nOn: トク · Kun: え（え.る）、う（う.る）\n＿意：とくい (tâm đắc)\n＿ます：えます (đạt được, có được)"
+        },
+        {
+          "term": "正",
+          "definition": "CHÁNH / CHÍNH · Ngay, giữa, Chính đáng\nOn: セイ、ショウ · Kun: ただ（ただ.しい、ただ.す）\n＿しい：ただしい (chính xác)\n＿午：しょうご (chính ngọ, 12h trưa)"
+        },
+        {
+          "term": "題",
+          "definition": "ĐỀ · Đầu đề, Đề mục\nOn: ダイ\n問＿：もんだい (vấn đề)\n話＿：わだい (đề tài)"
+        },
+        {
+          "term": "不",
+          "definition": "BẤT · Không\nOn: フ、ブ\n＿便：ふべん (bất tiện)\n＿安：ふあん (bất an)"
+        }
+      ]
+    },
+    {
+      "title": "JLPT N4 kanji · Unit 17",
+      "description": "12 kanji: the unit 17 list (8) plus 4 more from N4. Hán Việt, nghĩa, On/Kun và ví dụ.",
+      "tags": [
+        "kanji",
+        "jlpt-n4",
+        "japanese",
+        "tiếng-nhật"
+      ],
+      "visibility": "PUBLIC",
+      "cards": [
+        {
+          "term": "計",
+          "definition": "KẾ · Kế hoạch\nOn: ケイ · Kun: はか（はか.る、はか.らう）\n時＿：とけい (đồng hồ)\n＿画：けいかく (kế hoạch)"
+        },
+        {
+          "term": "親",
+          "definition": "THÂN · Thân thiết\nOn: シン · Kun: おや、した（した.しい、した.しむ）\n＿：おや (cha mẹ)\n両＿：りょうしん (cha mẹ)"
+        },
+        {
+          "term": "戚",
+          "definition": "THÍCH · Thân thích\nOn: ソク、セキ\n親＿：しんせき (họ hàng, thân thích)"
+        },
+        {
+          "term": "誕",
+          "definition": "ĐẢN · Sinh nhật\nOn: タン\n＿生日：たんじょび (sinh nhật)"
+        },
+        {
+          "term": "夜",
+          "definition": "DẠ · Tối, đêm\nOn: ヤ · Kun: よ、よる\n＿：よる (buổi tối)\n今＿：こんや (tối nay)"
+        },
+        {
+          "term": "彼",
+          "definition": "BỈ · Người khác\nOn: ヒ · Kun: かれ、かの\n＿女：かのじょ (cô ấy)\n＿：かれ (anh ấy)"
+        },
+        {
+          "term": "形",
+          "definition": "HÌNH · Hình dạng\nOn: ケイ、ギョウ · Kun: かたち\n＿：かたち (hình dạng)\n人＿：にんぎょう (búp bê)"
+        },
+        {
+          "term": "絵",
+          "definition": "HỘI · Hội hoạ\nOn: カイ、エ\n＿：え (bức tranh)\n＿はがき：えはがき (bưu thiếp có tranh)"
+        },
+        {
+          "term": "歌",
+          "definition": "CA · Ca hát\nOn: カ · Kun: うた（うた・うた.う）\n＿：うた (bài hát)\n＿手：かしゅ (ca sĩ)"
+        },
+        {
+          "term": "茶",
+          "definition": "TRÀ · Trà\nOn: チャ、サ\nお＿：おちゃ (trà)\n＿道：さどう (trà đạo)"
+        },
+        {
+          "term": "特",
+          "definition": "ĐẶC · Đặc biệt\nOn: トク\n＿に：とくに (đặc biệt là)\n＿別：とくべつ (đặc biệt)"
+        },
+        {
+          "term": "用",
+          "definition": "DỤNG · Sử dụng\nOn: ヨウ · Kun: もち（もち.いる）\n使＿：しよう (sử dụng)\n＿います：もちいます (sử dụng)"
+        }
+      ]
+    },
+    {
+      "title": "JLPT N4 kanji · Unit 18",
+      "description": "19 kanji: the unit 18 list (15) plus 4 more from N4. Hán Việt, nghĩa, On/Kun và ví dụ.",
+      "tags": [
+        "kanji",
+        "jlpt-n4",
+        "japanese",
+        "tiếng-nhật"
+      ],
+      "visibility": "PUBLIC",
+      "cards": [
+        {
+          "term": "荷",
+          "definition": "HÀ · Chuyến hàng, hành lý\nOn: カ · Kun: に\n＿物：にもつ (hành lý)\n入＿：にゅうか (nhập hàng)"
+        },
+        {
+          "term": "屋",
+          "definition": "ỐC · Nhà, dinh cơ\nOn: オク · Kun: や\n部＿：へや (căn phòng)\n花＿：はなや (cửa hàng hoa)"
+        },
+        {
+          "term": "空",
+          "definition": "KHÔNG · Trống rỗng, trống không\nOn: クウ · Kun: そら、から、あ（あ.く、あ.き、あ.ける）\n＿：そら (bầu trời)\n＿気：くうき (không khí)"
+        },
+        {
+          "term": "港",
+          "definition": "CẢNG · Cảng, bến cảng\nOn: コウ · Kun: みなと\n＿：みなと (cảng)\n空＿：くうこう (sân bay)"
+        },
+        {
+          "term": "駅",
+          "definition": "DỊCH · Nhà ga\nOn: エキ\n＿：えき (nhà ga)"
+        },
+        {
+          "term": "説",
+          "definition": "THUYẾT / DUYỆT / THUẾ · Giải thích, thuyết minh\nOn: セツ、ゼイ · Kun: と（と.く）\n＿明：せつめい (giải thích)\n小＿：しょうせつ (tiểu thuyết)"
+        },
+        {
+          "term": "地",
+          "definition": "ĐỊA · Đất\nOn: チ、ジ\n＿図：ちず (bản đồ)\n＿下鉄：ちかてつ (tàu điện ngầm)"
+        },
+        {
+          "term": "市",
+          "definition": "THỊ · Thành phố, nội thành\nOn: シ · Kun: いち\n＿内：しない (trong thành phố)\n＿民：しみん (dân thành phố)"
+        },
+        {
+          "term": "内",
+          "definition": "NỘI / NẠP · Bên trong\nOn: ナイ、ダイ · Kun: うち\n＿科：ないか (khoa nội)\n＿容：ないよう (nội dung)"
+        },
+        {
+          "term": "助",
+          "definition": "TRỢ · Trợ giúp, cứu trợ\nOn: ジョ · Kun: たす（たす.ける、たす.かる）\n＿けます：たすけます (giúp đỡ, cứu giúp)\n＿詞：じょし (trợ từ)"
+        },
+        {
+          "term": "伝",
+          "definition": "TRUYỀN · Truyền đạt, Lan truyền\nOn: デン、テン · Kun: つた（つた.わる、つた.える）\n手＿います：てつだいます (giúp đỡ, phụ giúp)\n＿えます：つたえます (truyền đạt)"
+        },
+        {
+          "term": "送",
+          "definition": "TỐNG · Gửi, tiễn\nOn: ソウ · Kun: おく（おく.る）\n＿ります：おくります (gửi)\n＿別会：そうべつかい (tiệc chia tay)"
+        },
+        {
+          "term": "運",
+          "definition": "VẬN · Vận chuyển, Vận động\nOn: ウン · Kun: はこ（はこ.ぶ）\n＿びます：はこびます (vận chuyển)\n＿動：うんどう (vận động)"
+        },
+        {
+          "term": "切",
+          "definition": "THIẾT / THẾ · Cắt, thái\nOn: セツ、サイ · Kun: き（き.る、き.れる）\n＿ります：きります (cắt)\n＿手：きって (tem)"
+        },
+        {
+          "term": "初",
+          "definition": "SƠ · Ban đầu, sơ khai\nOn: ショ · Kun: はじ（はじ.める、はじまる、はじ.めて）、はつ\n＿めて：はじめて (lần đầu tiên)\n＿恋：はつこい (mối tình đầu)"
+        },
+        {
+          "term": "軽",
+          "definition": "KHINH · Nhẹ\nOn: ケイ · Kun: かる（かる.い）\n＿い：かるい (nhẹ)\n＿視：けいし (xem nhẹ, coi thường)"
+        },
+        {
+          "term": "借",
+          "definition": "TÁ · Vay, mượn\nOn: シャク · Kun: か（か.りる）\n＿りる：かりる (mượn)\n＿金：しゃっきん (tiền vay, tiền mượn)"
+        },
+        {
+          "term": "貸",
+          "definition": "THẢI / THẮC · Cho vay, cho mượn\nOn: タイ · Kun: か（か.す、か.し）\n＿します：かします (cho mượn)\n賃＿：ちんたい (cho thuê)"
+        },
+        {
+          "term": "売",
+          "definition": "MẠI · Bán\nOn: バイ · Kun: う（う.る、う.れる）\n＿ります：うります (bán)\n＿買：ばいばい (mua bán)"
+        }
+      ]
+    }
+  ]
+}

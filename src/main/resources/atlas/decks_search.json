@@ -1,0 +1,37 @@
+{
+  "analyzer": "folded",
+  "searchAnalyzer": "folded",
+  "analyzers": [
+    {
+      "name": "folded",
+      "charFilters": [],
+      "tokenizer": { "type": "standard" },
+      "tokenFilters": [{ "type": "icuFolding" }]
+    }
+  ],
+  "mappings": {
+    "dynamic": false,
+    "fields": {
+      "title": { "type": "string" },
+      "description": { "type": "string" },
+      "tags": [{ "type": "string" }, { "type": "token" }],
+      "cards": {
+        "type": "document",
+        "fields": {
+          "term": { "type": "string" },
+          "definition": { "type": "string" }
+        }
+      },
+      "owner": {
+        "type": "document",
+        "fields": { "handle": { "type": "string" } }
+      },
+      "visibility": { "type": "token" },
+      "moderation": {
+        "type": "document",
+        "fields": { "hidden": { "type": "boolean" } }
+      },
+      "cardCount": { "type": "number" }
+    }
+  }
+}

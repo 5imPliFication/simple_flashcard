@@ -34,4 +34,13 @@ public class CurrentUser {
         }
         return user;
     }
+
+    /** 403 for anyone whose user record isn't ADMIN (see docs/SETUP.md for how to promote yourself). */
+    public User requireAdmin(OidcUser principal) {
+        User user = requireWithHandle(principal);
+        if (user.getRole() != User.Role.ADMIN) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "admin-only", "Only moderators can do that.");
+        }
+        return user;
+    }
 }

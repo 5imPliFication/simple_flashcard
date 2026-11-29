@@ -10,6 +10,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -36,6 +37,12 @@ public class ApiGuardFilter extends OncePerRequestFilter {
     }
 
     private final ConcurrentHashMap<String, Window> windows = new ConcurrentHashMap<>();
+    /** Multiplies every limit. The test suite raises it: all its requests come from one address. */
+    private final int scale;
+
+    public ApiGuardFilter(@Value("${app.rate-limit-scale:1}") int scale) {
+        this.scale = Math.max(1, scale);
+    }
 
     @Override
     protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain chain)
@@ -43,7 +50,7 @@ public class ApiGuardFilter extends OncePerRequestFilter {
         String path = req.getRequestURI();
         String bucket = bucket(path, req.getMethod());
         if (bucket != null) {
-            if (!allow(bucket + "|" + req.getRemoteAddr(), LIMITS.get(bucket))) {
+            if (!allow(bucket + "|" + req.getRemoteAddr(), LIMITS.get(bucket) * scale)) {
                 res.setHeader("Retry-After", "60");
                 problem(res, 429, "rate-limited", "Too many requests. Wait a minute and try again.");
                 return;

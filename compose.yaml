@@ -1,17 +1,17 @@
-# Local MongoDB for `mvn spring-boot:run` (single-node replica set, like Atlas).
+# Local MongoDB for `mvn spring-boot:run`: MongoDB's own "Atlas local" image, so Atlas Search works here too.
 #   docker compose up -d
+# Then set ATLAS_SEARCH=true (in .env) to use it for Explore; the app creates the search index itself.
+# (Earlier versions used plain mongo:8.0 with a volume called mongo-data; it's left untouched.)
 services:
   mongo:
-    image: mongo:8.0
-    command: ["--replSet", "rs0", "--bind_ip_all"]
+    image: mongodb/mongodb-atlas-local:8.0
     ports:
       - "27017:27017"
     volumes:
-      - mongo-data:/data/db
-    healthcheck:
-      test: >
-        mongosh --quiet --eval "try { rs.status().ok } catch (e) { rs.initiate({_id: 'rs0', members: [{_id: 0, host: 'localhost:27017'}]}).ok }"
-      interval: 5s
-      start_period: 10s
+      - atlas-db:/data/db
+      - atlas-config:/data/configdb
+      - atlas-mongot:/data/mongot
 volumes:
-  mongo-data:
+  atlas-db:
+  atlas-config:
+  atlas-mongot:

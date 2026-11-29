@@ -47,8 +47,39 @@ Put the values in a `.env` file in the project root (copy `.env.example`), or se
 - Serve over **HTTPS** and set `SECURE_COOKIE=true` (the Dockerfile sets it by default).
 - Behind a proxy or load balancer (Render, Fly.io, Cloud Run …) set `FORWARD_HEADERS_STRATEGY=framework` (also set by the Dockerfile).
 - Set `BASE_URL` to the public `https://` address and register its redirect URI in Google (step 1.5).
-- To make yourself an admin (needed for moderation in phase 3), in Atlas → Browse Collections → `users`, set `role` to `"ADMIN"` on your document, then sign out and back in.
+- To make yourself an admin (to review reports), in Atlas → Browse Collections → `users`, set `role` to `"ADMIN"` on your document and reload the app. A **Moderation** item appears in your account menu (`#/admin`).
 
-## 4. Atlas Search (phase 4, later)
+## 4. Atlas Search (for Explore)
 
-Not needed yet. The Explore page will use an Atlas Search index on `decks`; the steps will be added here when we build it.
+Explore works without this, but only matches text exactly. With Atlas Search it ranks results, forgives typos
+(`mitocondria` finds *mitochondria*), ignores accents and case (`mot nua` finds *Một nửa*), and searches inside cards.
+The free M0 cluster allows up to 3 search indexes; this app needs 1.
+
+**Option A: let the app create it.** Add `ATLAS_SEARCH=true` to `.env` and start the app. Look for this line in the log:
+
+```
+Created Atlas Search index 'decks_search'. Atlas builds it in the background (usually under a minute).
+```
+
+If you see `Couldn't check or create the Atlas Search index` instead (some clusters or database users aren't allowed to),
+use option B. The app keeps running either way.
+
+**Option B: create it in Atlas.**
+
+1. In Atlas, open your cluster and go to the **Search & Vector Search** tab (older consoles: **Atlas Search**).
+2. Click **Create Search Index**, choose **Atlas Search**, then **JSON Editor**, and **Next**.
+3. Pick database **simple_flashcard**, collection **decks**, and name the index **decks_search**.
+4. Replace the editor contents with the whole of
+   [`src/main/resources/atlas/decks_search.json`](../src/main/resources/atlas/decks_search.json), then **Next → Create Search Index**.
+5. Wait until the status says **Active** (a minute or two; the `decks` collection must exist, which it does after the app's first start).
+6. Add `ATLAS_SEARCH=true` to `.env` (or your host's environment) and restart the app.
+
+**Check it:** open `/api/explore?q=<a word with a typo>` in the browser. You should get results.
+
+**What the index does:** `title`, `description`, `tags`, the owner's handle and every card's term and definition are
+searchable with a folded analyzer (ICU folding: lowercase, accents removed; Chinese/Japanese characters are matched one by one).
+`visibility`, `moderation.hidden`, `tags` (exact) and `cardCount` are indexed for filtering, so private and hidden
+decks never appear. If you change the JSON later, edit the index in Atlas the same way (the app only creates it when missing).
+
+**Locally:** `docker compose up -d` runs MongoDB's *Atlas local* image, which includes Search; set `ATLAS_SEARCH=true` and the
+app creates the index there too. `DEV_ATLAS=true mvn spring-boot:test-run` does the same with a throwaway database.

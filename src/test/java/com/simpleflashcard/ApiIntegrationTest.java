@@ -50,7 +50,8 @@ class ApiIntegrationTest {
 
     @BeforeEach
     void clean() {
-        for (String c : List.of("users", "decks", "deckProgress", "sessions", "studySessions", "studyDays")) {
+        for (String c : List.of("users", "decks", "deckProgress", "sessions", "studySessions", "studyDays",
+                "likes", "bookmarks", "deckViews", "reports")) {
             mongo.getCollection(c).deleteMany(new Document());
         }
     }

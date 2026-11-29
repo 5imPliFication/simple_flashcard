@@ -43,7 +43,8 @@ public class SecurityConfig {
         csrfTokens.setCookieCustomizer(c -> c.sameSite("Lax").secure(props.session().secureCookie()));
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.GET, "/api/me", "/api/handles/*/availability", "/api/users/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/me", "/api/handles/*/availability", "/api/users/**",
+                                "/api/decks/*", "/api/d/*", "/api/explore", "/api/explore/**").permitAll()
                         .requestMatchers("/api/**").authenticated()
                         .anyRequest().permitAll())
                 // Cookie-to-header CSRF: JS reads the XSRF-TOKEN cookie and echoes it in X-XSRF-TOKEN.

@@ -93,6 +93,8 @@
           <!-- Tests must not pick up your local .env (real Google client, Atlas URI). -->
           <environmentVariables>
             <ENV_FILE>target/no-such-env-file</ENV_FILE>
+            <!-- every test request comes from one address, so the per-IP limits would trip -->
+            <APP_RATE_LIMIT_SCALE>1000</APP_RATE_LIMIT_SCALE>
           </environmentVariables>
         </configuration>
       </plugin>

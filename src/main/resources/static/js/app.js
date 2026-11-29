@@ -64,6 +64,10 @@
     [/^#\/learn\/([\w-]+)\/weak$/, (ctx, id) => viewLearn(ctx, id, true)],
     [/^#\/u\/([\w-]+)$/, viewProfile],
     [/^#\/settings$/, viewSettings],
+    [/^#\/saved$/, viewSaved],
+    [/^#\/explore(?:\?(.*))?$/, viewExplore],
+    [/^#\/admin$/, viewAdmin],
+    [/^#\/d\/([A-Za-z0-9]+)$/, viewShareLink],
     [/^#\/test\/([\w-]+)$/, viewTest],
   ];
 
@@ -124,7 +128,11 @@
         </summary>
         <div class="account-menu">
           <div class="account-who"><b>${esc(me.name || '')}</b><span class="meta">${me.handle ? `@${esc(me.handle)}` : esc(me.email || '')}</span></div>
-          ${me.handle ? `<a class="account-item" href="#/u/${esc(me.handle)}">Your profile</a><a class="account-item" href="#/settings">Settings</a>` : ''}
+          ${me.handle ? `<a class="account-item" href="#/u/${esc(me.handle)}">Your profile</a>
+            <a class="account-item" href="#/saved">Saved decks</a>
+            <a class="account-item" href="#/explore">Explore</a>
+            ${me.role === 'ADMIN' ? '<a class="account-item" href="#/admin">Moderation</a>' : ''}
+            <a class="account-item" href="#/settings">Settings</a>` : ''}
           <button type="button" class="account-item" id="signout">Sign out</button>
         </div>
       </details>`;
@@ -334,15 +342,15 @@
   }
 
   /** `href` is where the row leads; public rows (someone's profile) show no personal progress. */
-  const deckRowHTML = (d, i, { href = `#/deck/${esc(d.id)}`, publicRow = false } = {}) => `
+  const deckRowHTML = (d, i, { href = `#/deck/${esc(d.id)}`, publicRow = false, owner = false } = {}) => `
     <a class="deck-row" href="${href}">
       <span class="deck-badge t${i % 5}" aria-hidden="true">${esc((d.title.trim()[0] || '?').toUpperCase())}</span>
       <div class="deck-main">
         <span class="deck-title">${esc(d.title)}${!publicRow && d.visibility === 'PUBLIC' ? ' <span class="vis">Public</span>' : ''}</span>
-        <span class="deck-desc">${esc(d.description || (d.preview || []).join(', '))}</span>
+        <span class="deck-desc">${owner && d.ownerHandle ? `<span class="owner">@${esc(d.ownerHandle)}</span> · ` : ''}${esc(d.description || (d.preview || []).join(', '))}</span>
       </div>
       <span class="meta">${plural(d.cardCount, 'card')}${!publicRow && d.known ? ` · <span class="known-n">${d.known} known</span>` : ''}</span>
-      <span class="meta deck-best">${publicRow ? '' : d.best != null ? `Best <span class="accent">${d.best}%</span>` : 'Not tested'}</span>
+      <span class="meta deck-best">${publicRow ? (d.likes ? plural(d.likes, 'like') : '') : d.best != null ? `Best <span class="accent">${d.best}%</span>` : 'Not tested'}</span>
     </a>`;
 
   /* ----- "continue" rows, streak and activity grid (home page) ----- */
@@ -438,6 +446,7 @@
             <p class="lede" id="deck-count"></p>
           </div>
           <div class="row-gap">
+            <a class="btn btn-sm" href="#/explore">Explore public decks</a>
             <button class="btn btn-sm" data-exp-all="json">Back up as JSON</button>
             <button class="btn btn-sm" data-exp-all="xlsx">Export as XLSX</button>
             <a class="btn btn-sm btn-primary" href="#/new">New deck</a>
@@ -619,15 +628,16 @@
       <header class="page-head">
         <div>
           <h1 class="h2">${esc(deck.title)}</h1>
-          <p class="lede">${deck.description ? `${esc(deck.description)} ` : ''}<span class="meta">${plural(deck.cards.length, 'card')}${deck.best != null ? ` · best test ${deck.best}%` : ''}${!deck.mine && deck.owner ? ` · by <a class="link" href="#/u/${esc(deck.owner.handle)}">@${esc(deck.owner.handle)}</a>` : ''}</span>
+          <p class="lede">${deck.description ? `${esc(deck.description)} ` : ''}<span class="meta">${plural(deck.cards.length, 'card')}${deck.best != null ? ` · best test ${deck.best}%` : ''}${!deck.mine && deck.owner ? ` · by <a class="link" href="#/u/${esc(deck.owner.handle)}">@${esc(deck.owner.handle)}</a>` : ''}${deck.mine && deck.copiedFrom ? ` · copied from <a class="link" href="#/deck/${esc(deck.copiedFrom.deckId)}">@${esc(deck.copiedFrom.ownerHandle)}</a>` : ''}</span>
             ${deck.mine && signedIn ? `<span class="vis" title="${deck.visibility === 'PUBLIC' ? 'Anyone can find this deck on your profile' : 'Only you can see this deck'}">${deck.visibility === 'PUBLIC' ? 'Public' : 'Private'}</span>` : ''}</p>
-          ${deck.tags && deck.tags.length ? `<div class="tags">${deck.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
+          ${deck.tags && deck.tags.length ? `<div class="tags">${deck.tags.map((t) => `<a class="tag" href="#/explore?tag=${encodeURIComponent(t)}" title="Public decks tagged ${esc(t)}">${esc(t)}</a>`).join('')}</div>` : ''}
         </div>
         ${deck.mine ? `<div class="row-gap">
           <a class="btn btn-sm" href="#/edit/${esc(deck.id)}">Edit</a>
           <button class="btn btn-sm btn-danger" id="del">Delete</button>
         </div>` : ''}
       </header>
+      ${socialHTML(deck)}
 
       <div class="modes">
         <a class="mode c-flash" href="#/flash/${esc(deck.id)}"><span class="step-label">Read</span><h3 class="h3">Flashcards</h3><p>Flip through the deck. Shuffle when you're ready.</p>${hint(flashS, 'flash')}</a>
@@ -635,6 +645,8 @@
         <a class="mode c-test ${few ? 'disabled' : ''}" href="#/test/${esc(deck.id)}"><span class="step-label">Check</span><h3 class="h3">Test</h3><p>Pick the questions, set a timer, get a score.</p></a>
       </div>
 
+      ${deck.remote ? `<p class="mastery meta">You're studying as a guest, so progress on this deck isn't kept.
+          ${Store.session.googleEnabled ? `<a class="link" href="${Store.signInUrl}">Sign in</a> or make a copy to track it.` : 'Make a copy to track it.'}</p>` : `
       <section class="mastery" aria-label="Your progress on this deck">
         <div class="mastery-bar" aria-hidden="true">
           ${['known', 'learning', 'weak', 'new'].map((k) => (n[k] ? `<span class="m-${k}" data-grow="${n[k]}"></span>` : '')).join('')}
@@ -648,7 +660,7 @@
           ${n.weak && !few ? `<a class="btn btn-sm" id="practise-weak" href="#/learn/${esc(deck.id)}/weak">Practise ${n.weak === 1 ? 'the weak card' : `the ${n.weak} weak cards`}</a>`
             : `<span class="meta">${masteryNote}</span>`}
         </div>
-      </section>
+      </section>`}
 
       <div class="tools">
         <span class="meta">Export</span>
@@ -666,6 +678,7 @@
 
     sizeBars(app);
     $$('[data-exp]').forEach((b) => { b.onclick = () => doExport([deck], b.dataset.exp); });
+    bindSocial(deck);
     if (!deck.mine) return;
     $('#del').onclick = async () => {
       if (!confirm(`Delete "${deck.title}"? This can't be undone.`)) return;
@@ -686,6 +699,108 @@
         route();
       } catch (err) { toast(errorText(err), 'bad'); }
     };
+  }
+
+  /* ----- deck page: likes, saves, copies, share links, reports ----- */
+  const REASONS = [['SPAM', 'Spam or advertising'], ['OFFENSIVE', 'Offensive or inappropriate'],
+    ['COPYRIGHT', 'Copied without permission'], ['OTHER', 'Something else']];
+  const countText = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+  function socialHTML(deck) {
+    const s = deck.stats || {};
+    const isPublic = deck.visibility === 'PUBLIC';
+    const signedIn = store.kind === 'api';
+    if (deck.mine) {
+      if (!signedIn) return '';
+      return `<div class="social">
+        ${deck.hidden ? '<p class="hidden-note">A moderator hid this deck after a report, so only you can see it. Edit it, or get in touch if you think that\'s a mistake.</p>' : ''}
+        ${isPublic && !deck.hidden ? `<button class="btn btn-sm" id="share">Copy share link</button>
+          <span class="meta deck-stats">${[countText(s.views || 0, 'view', 'views'), countText(s.likes || 0, 'like', 'likes'),
+            countText(s.bookmarks || 0, 'save', 'saves'), countText(s.copies || 0, 'copy', 'copies')].join(' · ')}</span>`
+          : !isPublic ? '<span class="meta">Private. Make it public in the editor to share it.</span>' : ''}
+      </div>`;
+    }
+    const canAct = signedIn || Store.session.googleEnabled;
+    const act = (id, label, pressed, count) => (signedIn
+      ? `<button class="btn btn-sm toggle" id="${id}" aria-pressed="${Boolean(pressed)}"><span class="lbl">${label}</span>${count != null ? ` <span class="count">${count}</span>` : ''}</button>`
+      : `<a class="btn btn-sm" href="${Store.signInUrl}" title="Sign in to ${label.toLowerCase()} decks">${label}${count != null ? ` <span class="count">${count}</span>` : ''}</a>`);
+    return `<div class="social">
+      ${canAct ? act('like', deck.liked ? 'Liked' : 'Like', deck.liked, s.likes || 0) : ''}
+      ${canAct ? act('bookmark', deck.bookmarked ? 'Saved' : 'Save', deck.bookmarked, null) : ''}
+      <button class="btn btn-sm" id="copy" title="${signedIn ? 'Add a private copy to your decks' : 'Copy into this browser'}">Make a copy</button>
+      <button class="btn btn-sm" id="share">Copy share link</button>
+      <span class="spacer"></span>
+      ${signedIn ? '<button type="button" class="link-btn muted" id="report">Report</button>' : ''}
+    </div>
+    ${signedIn ? `<dialog class="dialog" id="report-dlg" aria-labelledby="report-title">
+      <form id="report-form">
+        <h2 class="h3" id="report-title">Report this deck</h2>
+        <p class="meta">A moderator will take a look. The owner isn't told who reported it.</p>
+        <div class="reasons" role="radiogroup">
+          ${REASONS.map(([v, l], i) => `<label class="reason"><input type="radio" name="reason" value="${v}" ${i === 0 ? 'checked' : ''}><span>${l}</span></label>`).join('')}
+        </div>
+        <textarea id="report-details" class="input" rows="3" maxlength="500" placeholder="Anything that helps (optional)"></textarea>
+        <div class="row-gap dialog-actions">
+          <button type="button" class="btn btn-sm" id="report-cancel">Cancel</button>
+          <button type="submit" class="btn btn-sm btn-primary" id="report-send">Send report</button>
+        </div>
+      </form>
+    </dialog>` : ''}`;
+  }
+
+  async function copyLink(url) {
+    try { await navigator.clipboard.writeText(url); toast('Link copied'); }
+    catch { prompt('Copy this link:', url); }
+  }
+
+  function bindSocial(deck) {
+    const share = $('#share');
+    if (share) share.onclick = () => copyLink(Store.shareUrl(deck.shareId));
+    const copy = $('#copy');
+    if (copy) {
+      copy.onclick = async () => {
+        copy.disabled = true;
+        try {
+          const made = await store.copy(deck.id);
+          toast(store.kind === 'api' ? 'Copied to your decks' : 'Copied into this browser');
+          location.hash = `#/deck/${made.id}`;
+        } catch (e) { copy.disabled = false; toast(errorText(e), 'bad'); }
+      };
+    }
+    const toggle = (btn, fn, on, off) => {
+      if (!btn || btn.tagName !== 'BUTTON') return;
+      btn.onclick = async () => {
+        const want = btn.getAttribute('aria-pressed') !== 'true';
+        btn.disabled = true;
+        try {
+          const r = await fn(deck.id, want);
+          btn.setAttribute('aria-pressed', r.active);
+          $('.lbl', btn).textContent = r.active ? on : off;
+          const c = $('.count', btn);
+          if (c) c.textContent = r.count;
+          if (btn.id === 'bookmark') toast(r.active ? 'Saved. Find it under Saved decks.' : 'Removed from saved decks');
+        } catch (e) { toast(errorText(e), 'bad'); }
+        btn.disabled = false;
+      };
+    };
+    toggle($('#like'), store.like, 'Liked', 'Like');
+    toggle($('#bookmark'), store.bookmark, 'Saved', 'Save');
+
+    const dlg = $('#report-dlg');
+    if (!dlg) return;
+    $('#report').onclick = () => dlg.showModal();
+    $('#report-cancel').onclick = () => dlg.close();
+    $('#report-form').onsubmit = async (e) => {
+      e.preventDefault();
+      $('#report-send').disabled = true;
+      try {
+        await store.report(deck.id, { reason: $('input[name=reason]:checked', dlg).value, details: $('#report-details').value });
+        dlg.close();
+        toast('Thanks. A moderator will take a look.');
+      } catch (err) { toast(errorText(err), 'bad'); }
+      $('#report-send').disabled = false;
+    };
+    onCleanup(() => { if (dlg.open) dlg.close(); });
   }
 
   /* =============== views: edit / new =============== */
@@ -1294,9 +1409,8 @@
     const [p, first] = await ctx.load(Promise.all([Store.profile(handle), Store.profileDecks(handle, 0, PAGE_SIZE)]));
     const me = Store.session.me;
     const own = Boolean(me && me.handle === p.handle);
-    const signedIn = store.kind === 'api';
-    // Guests can browse a profile; studying someone's deck needs an account for now.
-    const rowHref = (d) => (signedIn ? `#/deck/${esc(d.id)}` : Store.session.googleEnabled ? Store.signInUrl : '#/');
+    // Guests can open public decks too (read-only; progress isn't kept).
+    const rowHref = (d) => `#/deck/${esc(d.id)}`;
 
     app.innerHTML = `
       <header class="profile-head">
@@ -1315,7 +1429,6 @@
         </div>
         <div class="deck-list" id="pd-list"></div>
         <div class="row-gap center more-row"><button class="btn btn-sm" id="more" hidden>Load more</button></div>
-        ${!signedIn && p.publicDecks ? `<p class="meta guest-note">${Store.session.googleEnabled ? `<a class="link" href="${Store.signInUrl}">Sign in</a> to study these decks.` : 'Sign in to study these decks.'}</p>` : ''}
       </section>`;
 
     const list = $('#pd-list'), more = $('#more');
@@ -1439,6 +1552,166 @@
       try { await Store.deleteAccount(confirmInput.value.trim()); }
       catch (err) { toast(errorText(err), 'bad'); $('#del-acct').disabled = false; }
     };
+  }
+
+  /* =============== views: explore =============== */
+  const SORTS = { relevant: 'Best match', popular: 'Popular', new: 'Newest' };
+
+  async function viewExplore(ctx, query) {
+    if (!Store.session.online) return viewNotFound('Explore needs the server.');
+    const params = new URLSearchParams(query || '');
+    let q = (params.get('q') || '').trim(), tag = params.get('tag') || '', sort = params.get('sort') || '';
+    let length = params.get('length') || 'any';
+    const effectiveSort = () => (sort === 'relevant' && !q ? 'popular' : sort || (q ? 'relevant' : 'popular'));
+    const request = (page) => ({ q, tag, sort: effectiveSort(), length, page, size: PAGE_SIZE });
+    const [first, tags] = await ctx.load(Promise.all([Store.explore(request(0)), Store.exploreTags(16).catch(() => [])]));
+
+    app.innerHTML = `
+      <header class="page-head"><div><h1 class="h2">Explore</h1>
+        <p class="lede">Public decks from everyone. Open one to study it, save it for later, or make your own copy.</p></div></header>
+      <div class="explore-tools">
+        <input type="search" class="input search" id="ex-q" placeholder="Search decks, cards, tags or @people" aria-label="Search public decks" autocomplete="off" value="${esc(q)}">
+        <div class="tag-row" id="ex-tags"></div>
+        <div class="filter-row"><span id="ex-sort"></span>
+          ${segHTML('ex-length', [['any', 'Any length'], ['short', 'Under 20'], ['medium', '20–50'], ['long', 'Over 50']], length)}</div>
+      </div>
+      <p class="meta ex-count" id="ex-count" aria-live="polite"></p>
+      <div class="deck-list" id="ex-list"></div>
+      <div class="row-gap center more-row"><button class="btn btn-sm" id="more" hidden>Load more</button></div>`;
+
+    const list = $('#ex-list'), more = $('#more');
+    let shown = 0, nextPage = 0, seq = 0;
+
+    const renderTags = () => {
+      const names = tags.map((t) => t.tag);
+      const chips = tag && !names.includes(tag) ? [{ tag, decks: null }, ...tags] : tags;
+      $('#ex-tags').innerHTML = chips.map((t) => `<button type="button" class="tag tag-btn ${t.tag === tag ? 'on' : ''}" data-tag="${esc(t.tag)}" aria-pressed="${t.tag === tag}">${esc(t.tag)}${t.decks != null ? ` <span class="n">${t.decks}</span>` : ''}</button>`).join('');
+    };
+    const renderSort = () => {
+      const opts = (q ? ['relevant', 'popular', 'new'] : ['popular', 'new']).map((v) => [v, SORTS[v]]);
+      $('#ex-sort').innerHTML = segHTML('ex-sort-seg', opts, effectiveSort());
+      seg($('#ex-sort-seg'), (v) => { sort = v; refresh(); });
+    };
+    const syncUrl = () => {
+      const p = new URLSearchParams(Object.entries({ q, tag, sort, length: length === 'any' ? '' : length }).filter(([, v]) => v));
+      history.replaceState(null, '', `#/explore${p.toString() ? `?${p}` : ''}`);
+    };
+    const render = (r, reset) => {
+      if (reset) { list.innerHTML = ''; shown = 0; }
+      if (!r.items.length && !shown) {
+        list.innerHTML = `<p class="empty-row">${q || tag || length !== 'any'
+          ? 'No public decks match. Try fewer words, another tag or any length.'
+          : 'No public decks yet. Make one of yours public to be the first.'}</p>`;
+      }
+      list.insertAdjacentHTML('beforeend', r.items.map((d, k) => deckRowHTML(d, shown + k, { publicRow: true, owner: true })).join(''));
+      shown += r.items.length;
+      nextPage = r.page + 1;
+      more.hidden = nextPage >= r.totalPages;
+      const what = [q && `matching “${q}”`, tag && `tagged ${tag}`].filter(Boolean).join(', ');
+      $('#ex-count').textContent = `${plural(r.totalItems, 'public deck')}${what ? ` ${what}` : ''}${q && effectiveSort() === 'relevant' ? ', best matches first' : ''}.`;
+    };
+    async function refresh() {
+      const mine = ++seq;
+      syncUrl();
+      try {
+        const r = await Store.explore(request(0));
+        if (mine === seq && !ctx.stale()) render(r, true);
+      } catch (e) { toast(errorText(e), 'bad'); }
+    }
+
+    renderTags(); renderSort(); render(first, true);
+    $('#ex-q').addEventListener('input', debounce((e) => {
+      const had = Boolean(q);
+      q = e.target.value.trim();
+      if (had !== Boolean(q)) renderSort(); // "Best match" only makes sense with a search
+      refresh();
+    }, 300));
+    $('#ex-tags').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-tag]');
+      if (!b) return;
+      tag = tag === b.dataset.tag ? '' : b.dataset.tag;
+      renderTags(); refresh();
+    });
+    seg($('#ex-length'), (v) => { length = v; refresh(); });
+    more.onclick = async () => {
+      try { const r = await Store.explore(request(nextPage)); if (!ctx.stale()) render(r, false); }
+      catch (e) { toast(errorText(e), 'bad'); }
+    };
+    if (!q && !tag && matchMedia('(min-width: 861px)').matches) $('#ex-q').focus();
+  }
+
+  /* =============== views: share link, saved decks, moderation =============== */
+  async function viewShareLink(ctx, shareId) {
+    if (!Store.session.online) return viewNotFound('Share links need the server.');
+    const r = await ctx.load(Store.resolveShare(shareId));
+    location.replace(`#/deck/${r.id}`);
+  }
+
+  async function viewSaved(ctx) {
+    if (store.kind !== 'api') { location.replace('#/'); return; }
+    const first = await ctx.load(store.bookmarks(0, PAGE_SIZE));
+    app.innerHTML = `
+      <header class="page-head"><div><h1 class="h2">Saved decks</h1>
+        <p class="lede">Public decks you saved. Study them as they are, or make a copy to change them.</p></div></header>
+      <div class="deck-list" id="saved-list"></div>
+      <div class="row-gap center more-row"><button class="btn btn-sm" id="more" hidden>Load more</button></div>`;
+    const list = $('#saved-list'), more = $('#more');
+    let shown = 0, nextPage = 0;
+    const render = (r) => {
+      if (!r.items.length && !shown) list.innerHTML = '<p class="empty-row">Nothing saved yet. Open someone\'s public deck and press Save.</p>';
+      list.insertAdjacentHTML('beforeend', r.items.map((d, k) => deckRowHTML({ ...d, description: d.ownerHandle ? `by @${d.ownerHandle}` : d.description }, shown + k, { publicRow: true })).join(''));
+      shown += r.items.length;
+      nextPage = r.page + 1;
+      more.hidden = nextPage >= r.totalPages;
+    };
+    render(first);
+    more.onclick = async () => {
+      try { const r = await store.bookmarks(nextPage, PAGE_SIZE); if (!ctx.stale()) render(r); }
+      catch (e) { toast(errorText(e), 'bad'); }
+    };
+  }
+
+  const REASON_LABEL = Object.fromEntries(REASONS);
+  async function viewAdmin(ctx) {
+    const me = Store.session.me;
+    if (!me || me.role !== 'ADMIN') return viewNotFound();
+    let status = 'open';
+    app.innerHTML = `
+      <header class="page-head"><div><h1 class="h2">Moderation</h1>
+        <p class="lede">Reported public decks. Hiding a deck takes it off profiles and share links for everyone but its owner.</p></div>
+        ${segHTML('status', [['open', 'Open'], ['resolved', 'Hidden'], ['dismissed', 'Dismissed']], status)}</header>
+      <div class="reports" id="reports"></div>`;
+    const box = $('#reports');
+    const load = async () => {
+      const r = await ctx.load(Store.admin.reports(status));
+      box.innerHTML = r.items.length ? r.items.map((x) => `
+        <article class="report" data-id="${esc(x.id)}" data-deck="${esc(x.deckId)}">
+          <div class="report-main">
+            <a class="deck-title" href="#/deck/${esc(x.deckId)}">${esc(x.deckTitle)}</a>
+            <span class="meta">by @${esc(x.ownerHandle || '?')}${x.deckHidden ? ' · <span class="vis">Hidden</span>' : ''}${x.deckPublic ? '' : ' · now private'}</span>
+            <p class="report-reason"><b>${esc(REASON_LABEL[x.reason] || x.reason)}</b>${x.details ? ` · ${esc(x.details)}` : ''}</p>
+            <span class="meta">Reported by @${esc(x.reporterHandle || 'deleted user')} · ${esc(new Date(x.createdAt).toLocaleString())}</span>
+          </div>
+          <div class="row-gap">
+            ${x.status === 'OPEN' ? '<button class="btn btn-sm" data-act="dismiss">Dismiss</button><button class="btn btn-sm btn-danger-solid" data-act="hide">Hide deck</button>' : ''}
+            ${x.status === 'RESOLVED' && x.deckHidden ? '<button class="btn btn-sm" data-act="unhide">Unhide deck</button>' : ''}
+          </div>
+        </article>`).join('') : `<p class="empty-row">${status === 'open' ? 'No open reports.' : 'Nothing here.'}</p>`;
+    };
+    seg($('#status'), (v) => { status = v; load().catch((e) => { if (!(e instanceof Stale)) toast(errorText(e), 'bad'); }); });
+    box.addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-act]');
+      if (!b) return;
+      const item = b.closest('.report');
+      b.disabled = true;
+      try {
+        if (b.dataset.act === 'dismiss') await Store.admin.dismiss(item.dataset.id);
+        else await Store.admin.setHidden(item.dataset.deck, b.dataset.act === 'hide');
+        toast({ dismiss: 'Report dismissed', hide: 'Deck hidden', unhide: 'Deck visible again' }[b.dataset.act]);
+        await load();
+      } catch (err) { b.disabled = false; toast(errorText(err), 'bad'); }
+    });
+    await load();
   }
 
   /* =============== fallbacks =============== */

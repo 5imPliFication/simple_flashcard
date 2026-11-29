@@ -22,7 +22,7 @@ This mode also has a dev-only sign-in, so you can try accounts without Google:
 **With a persistent local database:**
 
 ```sh
-docker compose up -d        # MongoDB on localhost:27017
+docker compose up -d        # MongoDB (Atlas local image, with Search) on localhost:27017
 mvn spring-boot:run
 ```
 
@@ -31,6 +31,9 @@ mvn spring-boot:run
 **Tests:** `mvn test` runs the API, security and session tests against a real MongoDB in Docker. Tests ignore your `.env`.
 
 `mvn spring-boot:test-run` does read `.env`, but always uses the throwaway database. To also skip your Google settings, run `ENV_FILE=none mvn spring-boot:test-run`.
+`DEV_ATLAS=true mvn spring-boot:test-run` uses a throwaway local Atlas instead, so Explore runs with real Atlas Search.
+
+The test suite includes `AtlasSearchIntegrationTest`, which runs against the `mongodb/mongodb-atlas-local` image (about 1 GB, pulled once).
 
 ## Deploy
 
@@ -55,7 +58,17 @@ Production needs HTTPS. See the checklist in [docs/SETUP.md](docs/SETUP.md#3-pro
 - **Streaks:** a daily streak, cards studied today and a 12-week activity grid, counted in your own time zone.
 - **Profiles and settings:** a public profile at `#/u/{handle}` with your bio and public decks; decks are private or public; settings for handle, bio, default visibility, export, sign out everywhere and delete account.
 
+- **Sharing:** public decks have a share link (`/d/{id}`) that works without an account. Others can like, save (bookmark), copy and report them; owners see views, likes, saves and copies. Admins review reports at `#/admin` and can hide a deck.
+- **Explore:** search everyone's public decks by title, description, tag, card text or `@owner`; filter by tag (popular tags shown as chips) and length; sort by best match, popular or newest. With Atlas Search on (see [docs/SETUP.md](docs/SETUP.md#4-atlas-search-for-explore)) search is ranked, typo-tolerant and accent-insensitive; without it, it matches exact text. Searches are kept in the URL (`#/explore?q=…&tag=…`), and tags on a deck page link here.
+
 Guests get resume and per-card progress too (stored in the browser); streaks and profiles need an account.
+Guests can open public decks and share links read-only, and copy them into the browser.
+
+## Sample decks
+
+`samples/jlpt-n4-kanji.json` has 6 public JLPT N4 kanji decks (units 13–18, 107 cards, Vietnamese meanings).
+Sign in, then use **Import a file** on the home page: they arrive as public decks on your profile.
+They were built from the unit spreadsheets with `python3 samples/build_kanji_decks.py <folder-with-the-csvs>`.
 
 ## API
 
@@ -78,6 +91,17 @@ All JSON. Writes need the `X-XSRF-TOKEN` header (copied from the `XSRF-TOKEN` co
 | POST | `/api/me/sign-out-everywhere` | Ends every sign-in session |
 | DELETE | `/api/me` | `{ confirm: "<handle>" }` deletes the account and everything in it |
 | GET | `/api/users/{handle}` · `/api/users/{handle}/decks` | Public profile and public decks (no sign-in needed) |
+| GET | `/d/{shareId}` · `/api/d/{shareId}` | Share link (redirects into the app) · resolve it to a deck id |
+| PUT · DELETE | `/api/decks/{id}/like` · `/api/decks/{id}/bookmark` | `{ active, count }` |
+| GET | `/api/me/bookmarks` | Saved decks |
+| POST | `/api/decks/{id}/copy` | Private copy in your decks |
+| POST | `/api/decks/{id}/reports` | `{ reason: SPAM\|OFFENSIVE\|COPYRIGHT\|OTHER, details }` |
+| GET | `/api/admin/reports?status=open\|resolved\|dismissed` | Admins only |
+| PUT · POST | `/api/admin/decks/{id}/hidden` · `/api/admin/reports/{id}/dismiss` | Hide/unhide a deck · dismiss a report |
+| GET | `/api/explore?q=&tag=&sort=relevant\|popular\|new&length=any\|short\|medium\|long&page=&size=` | Public decks (no sign-in needed) |
+| GET | `/api/explore/tags?limit=` | Most used tags on public decks |
+
+`GET /api/decks/{id}` works without signing in for public decks.
 | GET | `/oauth2/authorization/google` · POST `/logout` | Sign in / out |
 
 ## Layout
@@ -90,8 +114,11 @@ src/main/java/com/simpleflashcard/
   user/     users, handles, settings, profiles, account deletion
   deck/     decks, per-card progress, /api/decks
   study/    resumable sessions, answers, streaks
+  social/   likes, bookmarks, views, share links, reports, moderation
+  explore/  public deck search (Atlas Search or plain queries), popular tags
   common/   errors, pagination, rate limiting
 src/main/resources/static/   the frontend (index.html, styles.css, js/)
+src/main/resources/atlas/    the Atlas Search index definition
 src/test/java/               integration tests, dev launcher, dev sign-in
 docs/SETUP.md                Google + Atlas setup
 ```
@@ -100,5 +127,5 @@ docs/SETUP.md                Google + Atlas setup
 
 1. ~~Foundation: sign-in, accounts, decks in MongoDB~~ ✓
 2. ~~Study sessions (resume anywhere), per-card progress, streaks, profile and settings~~ ✓
-3. Public decks and share links, likes, bookmarks, views, copy deck, reports and moderation
-4. Explore: Atlas Search, filters, sorting, popular tags
+3. ~~Public decks and share links, likes, bookmarks, views, copy deck, reports and moderation~~ ✓
+4. ~~Explore: Atlas Search, filters, sorting, popular tags~~ ✓

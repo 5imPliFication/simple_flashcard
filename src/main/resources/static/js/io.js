@@ -76,6 +76,9 @@ window.IO = (() => {
   const jsonDeck = (d, fallback) => ({
     title: clean(d.title ?? d.name) || fallback,
     description: clean(d.description),
+    tags: Array.isArray(d.tags) ? d.tags.map(clean).filter(Boolean).slice(0, 10) : [],
+    // Only used when signed in; guests' decks are always private to the browser.
+    visibility: ['PUBLIC', 'PRIVATE'].includes(String(d.visibility).toUpperCase()) ? String(d.visibility).toUpperCase() : undefined,
     cards: jsonCards(d.cards),
   });
 
@@ -161,7 +164,11 @@ window.IO = (() => {
       case 'json': {
         const data = {
           app: 'simple-flashcard', version: 1, exportedAt: new Date().toISOString(),
-          decks: decks.map((d) => ({ title: d.title, description: d.description || '', cards: d.cards.map(({ term, definition }) => ({ term, definition })) })),
+          decks: decks.map((d) => ({
+            title: d.title, description: d.description || '', tags: d.tags || [],
+            ...(d.visibility ? { visibility: d.visibility } : {}),
+            cards: d.cards.map(({ term, definition }) => ({ term, definition })),
+          })),
         };
         return download(JSON.stringify(data, null, 2), `${base}.json`, 'application/json');
       }
