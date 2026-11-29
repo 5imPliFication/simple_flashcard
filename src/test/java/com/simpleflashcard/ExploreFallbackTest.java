@@ -16,7 +16,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
-import com.simpleflashcard.user.UserService;
+import com.simpleflashcard.service.UserService;
 
 /**
  * ATLAS_SEARCH=true but the index can't be used (here: plain MongoDB, which has no $search at all; on Atlas: an index

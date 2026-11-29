@@ -20,9 +20,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.simpleflashcard.user.User;
-import com.simpleflashcard.user.UserRepository;
-import com.simpleflashcard.user.UserService;
+import com.simpleflashcard.model.User;
+import com.simpleflashcard.repository.UserRepository;
+import com.simpleflashcard.service.UserService;
 
 /**
  * DEV ONLY (lives in src/test, never packaged): {@code GET /dev/login?sub=...} signs in a fake user

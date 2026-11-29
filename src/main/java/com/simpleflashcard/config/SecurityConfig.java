@@ -17,8 +17,8 @@ import org.springframework.security.web.csrf.CsrfFilter;
 import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter.ReferrerPolicy;
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 
-import com.simpleflashcard.auth.GoogleOidcUserService;
-import com.simpleflashcard.auth.NoopAuthorizedClientRepository;
+import com.simpleflashcard.security.GoogleOidcUserService;
+import com.simpleflashcard.security.NoopAuthorizedClientRepository;
 
 @Configuration(proxyBeanMethods = false)
 public class SecurityConfig {

@@ -105,8 +105,9 @@ window.Store = (() => {
     .filter((c) => c.term || c.definition);
   const normTags = (tags) => [...new Set((tags || []).map((t) => String(t).trim().toLowerCase().replace(/\s+/g, '-')).filter(Boolean))];
   const summary = (d) => ({
-    id: d.id, title: d.title, description: d.description || '', tags: d.tags || [], cardCount: d.cards.length,
-    preview: d.cards.slice(0, 4).map((c) => c.term), best: d.best ?? null, known: countStates(d).known, updatedAt: d.updatedAt,
+    id: d.id, title: d.title, description: d.description || '', tags: d.tags || [], visibility: d.visibility || 'PRIVATE',
+    cardCount: d.cards.length, preview: d.cards.slice(0, 4).map((c) => c.term), best: d.best ?? null,
+    known: countStates(d).known, updatedAt: d.updatedAt,
   });
   const localDeck = (d) => clone({ version: 0, tags: [], visibility: 'PRIVATE', cardStats: {}, ...d, mine: true });
   function addLocalAnswers(d, answers) {
@@ -137,13 +138,14 @@ window.Store = (() => {
 
   const LocalStore = {
     kind: 'local',
-    async list({ q = '', page = 0, size = 20 } = {}) {
+    async list({ q = '', page = 0, size = 20, visibility = '' } = {}) {
       const needle = q.trim().toLowerCase();
       let decks = [...local.decks].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
       if (needle) {
         decks = decks.filter((d) => d.title.toLowerCase().includes(needle)
           || (d.description || '').toLowerCase().includes(needle) || (d.tags || []).includes(needle));
       }
+      if (visibility) decks = decks.filter((d) => (d.visibility || 'PRIVATE') === visibility);
       return {
         items: decks.slice(page * size, (page + 1) * size).map(summary),
         page, size, totalItems: decks.length, totalPages: Math.ceil(decks.length / size),
@@ -184,6 +186,7 @@ window.Store = (() => {
       findLocal(id);
       local.decks = local.decks.filter((d) => d.id !== id);
       Object.keys(local.study).forEach((k) => { if (k.startsWith(`${id}:`)) delete local.study[k]; });
+      forgetFavorite(id);
       persist();
     },
     async bulk(decks) {
@@ -248,8 +251,8 @@ window.Store = (() => {
 
   const ApiStore = {
     kind: 'api',
-    async list({ q = '', page = 0, size = 20 } = {}) {
-      const r = await api(`/api/me/decks?${qs({ q, page, size })}`);
+    async list({ q = '', page = 0, size = 20, visibility = '' } = {}) {
+      const r = await api(`/api/me/decks?${qs({ q, page, size, visibility })}`);
       r.items = r.items.map((s) => ({ ...s, best: s.bestTestPct ?? null }));
       return r;
     },
@@ -258,7 +261,7 @@ window.Store = (() => {
     async update(id, input) {
       return fromApi(await api(`/api/decks/${encodeURIComponent(id)}`, { method: 'PUT', body: toInput(input) }));
     },
-    async remove(id) { await api(`/api/decks/${encodeURIComponent(id)}`, { method: 'DELETE' }); },
+    async remove(id) { await api(`/api/decks/${encodeURIComponent(id)}`, { method: 'DELETE' }); forgetFavorite(id); },
     async bulk(decks) {
       let created = 0;
       for (let i = 0; i < decks.length; i += 50) {
@@ -291,6 +294,20 @@ window.Store = (() => {
     report: (id, body) => api(`${deckPath(id)}/reports`, { method: 'POST', body }),
     bookmarks: (page = 0, size = 20) => api(`/api/me/bookmarks?page=${page}&size=${size}`),
   };
+
+  /* =============== favorites =============== */
+  const FAVORITES_KEY = 'simple-flashcard.favorites.v1';
+  const readFavorites = () => {
+    try {
+      const v = JSON.parse(localStorage.getItem(FAVORITES_KEY));
+      return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : [];
+    } catch { return []; }
+  };
+  const favorites = new Set(readFavorites());
+  const persistFavorites = () => {
+    try { localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites])); } catch { /* storage blocked */ }
+  };
+  function forgetFavorite(id) { if (favorites.delete(id)) persistFavorites(); }
 
   /* =============== session =============== */
   const session = { online: false, googleEnabled: false, me: null };
@@ -334,6 +351,13 @@ window.Store = (() => {
     },
     cardState,
     countStates,
+    favorites: () => [...favorites],
+    isFavorite: (id) => favorites.has(id),
+    toggleFavorite(id) {
+      if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
+      persistFavorites();
+      return favorites.has(id);
+    },
     updateSettings,
     profile: (handle) => api(`/api/users/${encodeURIComponent(handle)}`),
     profileDecks: (handle, page = 0, size = 20) => api(`/api/users/${encodeURIComponent(handle)}/decks?page=${page}&size=${size}`),

@@ -28,8 +28,8 @@ import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
-import com.simpleflashcard.explore.ExploreService;
-import com.simpleflashcard.user.UserService;
+import com.simpleflashcard.service.ExploreService;
+import com.simpleflashcard.service.UserService;
 
 /** Phase 4: Explore without Atlas Search (plain MongoDB queries). AtlasSearchIntegrationTest covers the index. */
 @SpringBootTest

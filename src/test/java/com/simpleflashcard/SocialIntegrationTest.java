@@ -31,8 +31,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
-import com.simpleflashcard.user.User;
-import com.simpleflashcard.user.UserService;
+import com.simpleflashcard.model.User;
+import com.simpleflashcard.service.UserService;
 
 /** Phase 3: share links, likes, bookmarks, views, copies, reports and moderation. */
 @SpringBootTest

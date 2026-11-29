@@ -1,5 +1,7 @@
 package com.simpleflashcard;
 
+import com.simpleflashcard.model.Deck;
+
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.everyItem;
 import static org.hamcrest.Matchers.hasSize;
@@ -33,8 +35,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
-import com.simpleflashcard.user.User;
-import com.simpleflashcard.user.UserService;
+import com.simpleflashcard.model.User;
+import com.simpleflashcard.service.UserService;
 
 @SpringBootTest
 @AutoConfigureMockMvc

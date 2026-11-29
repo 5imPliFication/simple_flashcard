@@ -1,5 +1,7 @@
 package com.simpleflashcard;
 
+import com.simpleflashcard.model.Deck;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.not;
@@ -34,8 +36,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
-import com.simpleflashcard.user.User;
-import com.simpleflashcard.user.UserService;
+import com.simpleflashcard.model.User;
+import com.simpleflashcard.service.UserService;
 
 /** Phase 2: study sessions, per-card stats, streaks, settings, profiles, account deletion. */
 @SpringBootTest

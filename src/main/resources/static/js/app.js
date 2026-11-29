@@ -342,16 +342,38 @@
   }
 
   /** `href` is where the row leads; public rows (someone's profile) show no personal progress. */
-  const deckRowHTML = (d, i, { href = `#/deck/${esc(d.id)}`, publicRow = false, owner = false } = {}) => `
-    <a class="deck-row" href="${href}">
-      <span class="deck-badge t${i % 5}" aria-hidden="true">${esc((d.title.trim()[0] || '?').toUpperCase())}</span>
-      <div class="deck-main">
-        <span class="deck-title">${esc(d.title)}${!publicRow && d.visibility === 'PUBLIC' ? ' <span class="vis">Public</span>' : ''}</span>
-        <span class="deck-desc">${owner && d.ownerHandle ? `<span class="owner">@${esc(d.ownerHandle)}</span> · ` : ''}${esc(d.description || (d.preview || []).join(', '))}</span>
-      </div>
-      <span class="meta">${plural(d.cardCount, 'card')}${!publicRow && d.known ? ` · <span class="known-n">${d.known} known</span>` : ''}</span>
-      <span class="meta deck-best">${publicRow ? (d.likes ? plural(d.likes, 'like') : '') : d.best != null ? `Best <span class="accent">${d.best}%</span>` : 'Not tested'}</span>
-    </a>`;
+  const deckRowHTML = (d, i, { href = `#/deck/${esc(d.id)}`, publicRow = false, owner = false } = {}) => {
+    const fav = Store.isFavorite(d.id);
+    return `
+    <div class="deck-item">
+      <a class="deck-row" href="${href}">
+        <span class="deck-badge t${i % 5}" aria-hidden="true">${esc((d.title.trim()[0] || '?').toUpperCase())}</span>
+        <div class="deck-main">
+          <span class="deck-title">${esc(d.title)}${!publicRow && d.visibility === 'PUBLIC' ? ' <span class="vis">Public</span>' : ''}</span>
+          <span class="deck-desc">${owner && d.ownerHandle ? `<span class="owner">@${esc(d.ownerHandle)}</span> · ` : ''}${esc(d.description || (d.preview || []).join(', '))}</span>
+        </div>
+        <span class="meta">${plural(d.cardCount, 'card')}${!publicRow && d.known ? ` · <span class="known-n">${d.known} known</span>` : ''}</span>
+        <span class="meta deck-best">${publicRow ? (d.likes ? plural(d.likes, 'like') : '') : d.best != null ? `Best <span class="accent">${d.best}%</span>` : 'Not tested'}</span>
+      </a>
+      <button type="button" class="fav-btn${fav ? ' on' : ''}" data-fav="${esc(d.id)}" aria-pressed="${fav}"
+        aria-label="${fav ? 'Remove from favorites' : 'Mark as favorite'}" title="${fav ? 'Remove from favorites' : 'Mark as favorite'}">${fav ? '★' : '☆'}</button>
+    </div>`;
+  };
+
+  // Favorite buttons live inside deck rows, so one delegated handler covers every deck list.
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-fav]');
+    if (!b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const on = Store.toggleFavorite(b.dataset.fav);
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+    b.setAttribute('aria-label', on ? 'Remove from favorites' : 'Mark as favorite');
+    b.setAttribute('title', on ? 'Remove from favorites' : 'Mark as favorite');
+    b.textContent = on ? '★' : '☆';
+    document.dispatchEvent(new CustomEvent('favoriteschange'));
+  });
 
   /* ----- "continue" rows, streak and activity grid (home page) ----- */
   const MODE_NAMES = { flash: 'Flashcards', learn: 'Learn' };
@@ -454,9 +476,10 @@
         </div>
         <div class="deck-tools">
           <input type="search" class="input search" id="deck-q" placeholder="Search by title, description or tag" aria-label="Search your decks" autocomplete="off">
+          ${segHTML('deck-filter', [['all', 'All'], ['favorites', 'Favorites'], ['public', 'Public'], ['private', 'Private']], 'all')}
         </div>
         <div class="deck-list" id="deck-list"></div>
-        <div class="row-gap center more-row"><button class="btn btn-sm" id="more" hidden>Load more</button></div>
+        <nav class="pager" id="deck-pager" aria-label="Deck pages"></nav>
         <label class="dropzone" id="drop">
           <input type="file" accept="${IO.ACCEPT}" multiple hidden>
           <span class="deck-title">Drop files to import, or click to browse</span>
@@ -478,33 +501,85 @@
     // The rise-in plays once per visit, not every time you come back to the home page.
     later(() => document.body.classList.add('hero-seen'), 1200);
 
-    // ----- deck list: search + pagination -----
-    const list = $('#deck-list'), more = $('#more');
-    let q = '', nextPage = 0, shown = 0, listSeq = 0;
-    const renderPage = (r, reset) => {
-      const html = r.items.map((d, k) => deckRowHTML(d, shown + k)).join('');
-      if (reset) {
-        shown = 0;
-        list.innerHTML = r.items.length ? r.items.map((d, k) => deckRowHTML(d, k)).join('')
-          : `<p class="empty-row">${q ? `No decks match “${esc(q)}”.` : 'No decks yet. Create one or import a file.'}</p>`;
-      } else list.insertAdjacentHTML('beforeend', html);
-      shown += r.items.length;
-      nextPage = r.page + 1;
-      more.hidden = nextPage >= r.totalPages;
-      const where = signedIn ? 'Saved to your account.' : 'Stored in this browser.';
-      $('#deck-count').textContent = q ? `${plural(r.totalItems, 'deck')} matching “${q}”.` : `${plural(r.totalItems, 'deck')}. ${where}`;
+    // ----- deck list: search, filter and pagination -----
+    const list = $('#deck-list'), pager = $('#deck-pager');
+    let q = '', filter = 'all', page = 0, listSeq = 0;
+
+    const pagerHTML = (current, total) => {
+      if (total <= 1) return '';
+      const start = Math.max(0, Math.min(current - 2, total - 5));
+      const end = Math.min(total, start + 5);
+      const out = [`<button type="button" class="page-btn" data-page="${current - 1}" ${current === 0 ? 'disabled' : ''} aria-label="Previous page">‹</button>`];
+      if (start > 0) {
+        out.push(`<button type="button" class="page-btn" data-page="0">1</button>`);
+        if (start > 1) out.push('<span class="page-gap">…</span>');
+      }
+      for (let p = start; p < end; p++) {
+        out.push(`<button type="button" class="page-btn${p === current ? ' on' : ''}" data-page="${p}"${p === current ? ' aria-current="page"' : ''}>${p + 1}</button>`);
+      }
+      if (end < total) {
+        if (end < total - 1) out.push('<span class="page-gap">…</span>');
+        out.push(`<button type="button" class="page-btn" data-page="${total - 1}">${total}</button>`);
+      }
+      out.push(`<button type="button" class="page-btn" data-page="${current + 1}" ${current === total - 1 ? 'disabled' : ''} aria-label="Next page">›</button>`);
+      return out.join('');
     };
-    const fetchPage = async (reset) => {
+
+    const renderPage = (r) => {
+      const offset = r.page * PAGE_SIZE;
+      list.innerHTML = r.items.length ? r.items.map((d, k) => deckRowHTML(d, offset + k)).join('')
+        : `<p class="empty-row">${q ? `No decks match “${esc(q)}”.`
+          : filter === 'favorites' ? 'No favorite decks yet. Press the star on a deck to add it here.'
+          : filter === 'public' ? 'No public decks yet. Make one public in its editor.'
+          : filter === 'private' ? 'No private decks.'
+          : 'No decks yet. Create one or import a file.'}</p>`;
+      page = r.page;
+      pager.innerHTML = pagerHTML(r.page, r.totalPages);
+      const where = signedIn ? 'Saved to your account.' : 'Stored in this browser.';
+      const label = filter === 'favorites' ? plural(r.totalItems, 'favorite deck')
+        : filter === 'public' ? plural(r.totalItems, 'public deck')
+        : filter === 'private' ? plural(r.totalItems, 'private deck')
+        : plural(r.totalItems, 'deck');
+      $('#deck-count').textContent = q ? `${plural(r.totalItems, 'deck')} matching “${q}”.` : `${label}. ${where}`;
+    };
+
+    const fetchPage = async (wanted = 0) => {
       const mySeq = ++listSeq;
       try {
-        const r = await store.list({ q, page: reset ? 0 : nextPage, size: PAGE_SIZE });
-        if (mySeq === listSeq && !ctx.stale()) renderPage(r, reset);
+        let r;
+        if (filter === 'favorites') {
+          // Favorites can point at your own decks or public ones, so load them by id and filter in the browser.
+          const needle = q.trim().toLowerCase();
+          const loaded = await Promise.all(Store.favorites().map((id) => store.get(id).catch(() => null)));
+          const items = loaded.filter((d) => d && (!needle
+              || d.title.toLowerCase().includes(needle)
+              || (d.description || '').toLowerCase().includes(needle)
+              || (d.tags || []).some((t) => t.includes(needle))))
+            .map((d) => ({ ...d, cardCount: d.cards.length, preview: d.cards.slice(0, 4).map((c) => c.term),
+              best: d.best ?? null, known: Store.countStates(d).known }));
+          const totalPages = Math.ceil(items.length / PAGE_SIZE);
+          const at = totalPages ? Math.min(wanted, totalPages - 1) : 0;
+          r = { items: items.slice(at * PAGE_SIZE, (at + 1) * PAGE_SIZE), page: at, size: PAGE_SIZE,
+            totalItems: items.length, totalPages };
+        } else {
+          r = await store.list({ q, page: wanted, size: PAGE_SIZE,
+            visibility: filter === 'all' ? '' : filter.toUpperCase() });
+        }
+        if (mySeq === listSeq && !ctx.stale()) renderPage(r);
       } catch (e) { toast(errorText(e), 'bad'); }
     };
-    renderPage(first, true);
+
+    renderPage(first);
     renderStudyNow(ctx);
-    $('#deck-q').addEventListener('input', debounce((e) => { q = e.target.value.trim(); fetchPage(true); }, 250));
-    more.onclick = () => fetchPage(false);
+    seg($('#deck-filter'), (v) => { filter = v; fetchPage(0); });
+    $('#deck-q').addEventListener('input', debounce((e) => { q = e.target.value.trim(); fetchPage(0); }, 250));
+    pager.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-page]');
+      if (b && !b.disabled) fetchPage(+b.dataset.page);
+    });
+    const onFavorites = () => { if (filter === 'favorites') fetchPage(page); };
+    document.addEventListener('favoriteschange', onFavorites);
+    onCleanup(() => document.removeEventListener('favoriteschange', onFavorites));
 
     // ----- import / export -----
     const handle = async (files) => {

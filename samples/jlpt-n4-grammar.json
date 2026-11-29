@@ -1,0 +1,232 @@
+{
+  "app": "simple-flashcard",
+  "version": 1,
+  "decks": [
+    {
+      "title": "JLPT N4 grammar · Unit 13",
+      "description": "6 mẫu ngữ pháp Unit 13. Cấu trúc, ý nghĩa và câu ví dụ.",
+      "tags": [
+        "grammar",
+        "jlpt-n4",
+        "japanese",
+        "tiếng-nhật"
+      ],
+      "visibility": "PUBLIC",
+      "cards": [
+        {
+          "term": "～たら➀（～あと～）",
+          "definition": "Ý nghĩa: Sau khi V1 xảy ra trong tương lai thì sẽ làm V2.\n① うちに帰ったら、すぐに手を洗ってうがいをします。(Sau khi về nhà thì ngay lập tức rửa tay rồi súc miệng.)\n② ご飯が終わったら、メールをチェックします。(Sau khi ăn xong thì check mail.)"
+        },
+        {
+          "term": "～たら②（～条件文～）",
+          "definition": "Ý nghĩa: Điều kiện “Nếu A thì B”.\n① 男の人だったら、一人で旅行に行きます。(Nếu là con trai tôi sẽ đi du lịch một mình.)\n② 暇（ひま）だったら、遊びに行きたいです。(Nếu rảnh, tôi muốn đi chơi.)"
+        },
+        {
+          "term": "V1て、V2て、V3します",
+          "definition": "Ý nghĩa: Liệt kê các hành động theo thứ tự thời gian (làm V1 rồi V2 rồi V3).\n① うちに帰ったら、すぐに手を洗ってうがいをします。(Sau khi về nhà thì ngay lập tức rửa tay rồi súc miệng.)\n② 晩ご飯を作って、食べます。(Nấu bữa tối rồi ăn.)"
+        },
+        {
+          "term": "V1て ＋ から、V2します",
+          "definition": "Ý nghĩa: Sau khi làm xong V1 rồi mới làm V2.\n① 毎日宿題（しゅくだい）をしてから、テレビをみます。(Mỗi ngày sau khi làm xong bài tập sẽ xem tivi.)\n② メールをおくってから、かえります。(Sau khi gửi mail xong sẽ đi về.)"
+        },
+        {
+          "term": "V1ます形 ＋ ながら、V2",
+          "definition": "Ý nghĩa: Hai hành động diễn ra đồng thời (vừa làm V1 vừa làm V2).\n① リさんは新聞（しんぶん）を読みながら、朝ごはんを食べます。(Li vừa ăn sáng vừa đọc báo.)\n② あきおさんはテレビでニュースを見ながら、朝ごはんを食べます。(Akio vừa ăn sáng vừa xem tin tức trên tivi.)"
+        },
+        {
+          "term": "Nだけ",
+          "definition": "Ý nghĩa: Chỉ có N thôi (ngoài N ra không có cái nào khác, mang sắc thái ít).\n① リさんは毎日肉だけ食べます。(Hàng ngày Li chỉ ăn thịt.)\n② 30分だけ休みます。(Chỉ nghỉ có 30 phút.)"
+        }
+      ]
+    },
+    {
+      "title": "JLPT N4 grammar · Unit 14",
+      "description": "3 mẫu ngữ pháp Unit 14. Cấu trúc, ý nghĩa và câu ví dụ.",
+      "tags": [
+        "grammar",
+        "jlpt-n4",
+        "japanese",
+        "tiếng-nhật"
+      ],
+      "visibility": "PUBLIC",
+      "cards": [
+        {
+          "term": "趣味（しゅみ）は 辞書形（Vる）＋ ことです",
+          "definition": "Ý nghĩa: Sở thích là…\n① 弟（おとうと）の趣味（しゅみ）は、マンガを読（よ）むことと、サッカーをすることです。(Sở thích của em tôi là đọc truyện tranh và chơi bóng đá.)"
+        },
+        {
+          "term": "N / 辞書形（Vる）＋ ことができます／できません",
+          "definition": "Ý nghĩa: Có thể / không thể làm gì đó (do năng lực hoặc hoàn cảnh).\n① ピアノをひくことができます。(Tôi có thể chơi piano.)\n② ビールを飲むことができません。(Tôi không thể uống bia.)"
+        },
+        {
+          "term": "A。それで B",
+          "definition": "Ý nghĩa: Vì thế (từ nguyên nhân, lý do A dẫn đến kết quả thực tế B).\n① バスが来ません。それで、あるきました。(Xe buýt không đến. Vì thế tôi đã đi bộ.)"
+        }
+      ]
+    },
+    {
+      "title": "JLPT N4 grammar · Unit 15",
+      "description": "12 mẫu ngữ pháp Unit 15. Cấu trúc, ý nghĩa và câu ví dụ.",
+      "tags": [
+        "grammar",
+        "jlpt-n4",
+        "japanese",
+        "tiếng-nhật"
+      ],
+      "visibility": "PUBLIC",
+      "cards": [
+        {
+          "term": "Vる・Vない ＋ つもりです",
+          "definition": "Ý nghĩa: Định là…, định sẽ… (diễn đạt ý định làm hoặc không làm việc gì đó).\n① 国へ帰っても、日本語の勉強をつづけるつもりです。(Dù về nước tôi định vẫn tiếp tục học tiếng Nhật.)\n② 明日からはタバコを吸わないつもりです。(Tôi định từ mai sẽ không hút thuốc lá nữa.)"
+        },
+        {
+          "term": "ふつう形 ＋ かもしれません",
+          "definition": "Ý nghĩa: Không chừng là…, có lẽ là… (＊N / Adjな → bỏ だ).\n① かれはパーティーにこないかもしれません。(Không chừng ngày mai anh ấy không đến bữa tiệc.)\n② 彼は明日いそがしいかもしれません。(Không chừng là ngày mai anh ấy bận.)"
+        },
+        {
+          "term": "ふつう形 ＋ かどうか、〜",
+          "definition": "Ý nghĩa: Có… hay không (lồng câu hỏi Yes/No vào trong câu).\n① その話（はなし）は本当（ほんとう）かどうか、わかりません。(Không biết chuyện đó có thật hay không.)\n② 違（まち）いがないかどうか、チェックしてください。(Hãy kiểm tra xem có sai sót gì không.)"
+        },
+        {
+          "term": "名詞修飾（Mệnh đề bổ nghĩa cho danh từ）",
+          "definition": "Ý nghĩa: Mệnh đề thể thông thường đứng trực tiếp trước danh từ để bổ nghĩa.\n① これはリさんが住（す）んでいた家です。(Đây là ngôi nhà mà Li đã ở.)\n② リさんが住んでいた家は古いです。(Ngôi nhà mà Li đã ở thì cũ.)\n③ わたしはリさんが住んでいた家を買いました。(Tôi mua căn nhà mà Li đã ở.)"
+        },
+        {
+          "term": "V1ないで ＋ V2",
+          "definition": "Ý nghĩa: Làm V2 mà không làm V1.\n① ちちはさとうを入れないでコーヒーを飲みます。(Bố tôi uống cà phê mà không cho đường.)"
+        },
+        {
+          "term": "Vなくてもいいです",
+          "definition": "Ý nghĩa: Không cần làm… cũng được.\n① 明日こなくてもいいです。(Ngày mai không cần đến cũng được.)\n② 名前を書かなくてもいいです。(Không cần viết tên cũng được.)"
+        },
+        {
+          "term": "N1でも N2でも ＋ いいです",
+          "definition": "Ý nghĩa: A hay B đều được.\n① ビールでも、水でも、ジュースでもいいです。(Dù là bia hay nước lọc hay nước trái cây cũng được.)"
+        },
+        {
+          "term": "Nの・Vている ＋ 間（あいだ）、〜",
+          "definition": "Ý nghĩa: Trong khi / trong suốt khoảng thời gian…\n① 夏休みの間、旅行するつもりです。(Tôi dự định sẽ đi du lịch trong kì nghỉ hè.)\n② お母さんが寝ている間、子供たちはテレビを見ています。(Mấy đứa trẻ xem tivi trong lúc mẹ đang ngủ.)"
+        },
+        {
+          "term": "ふつう形 ＋ か、ふつう形 ＋ か、Vます",
+          "definition": "Ý nghĩa: Làm A hay làm B (lựa chọn giữa 2 hành động).\n① すしをたべるか、さしみをたべるか、まだ決めていません。(Tôi vẫn chưa quyết định được sẽ ăn sushi hay ăn sashimi.)\n② マレーシアに帰るか、日本で就職（しゅうしょく）するか、まだ決めていません。(Vẫn chưa quyết định được là sẽ về Malaysia hay tìm việc ở Nhật.)"
+        },
+        {
+          "term": "Nになります",
+          "definition": "Ý nghĩa: Trở thành N, trở nên N.\n① しょうらいエンジニアになりたいです。(Tương lai tôi muốn trở thành kỹ sư.)"
+        },
+        {
+          "term": "N ＋ によって、〜 / N1 ＋ による ＋ N2",
+          "definition": "Ý nghĩa: Bằng cách / thông qua (phương tiện, cách thức thực hiện).\n① インターネットによってホテルを予約（よやく）することができます。(Có thể đặt phòng khách sạn bằng Internet.)\n② コンピュータによる言語理解（げんごりかい）の研究をしています。(Tôi đang nghiên cứu việc lý giải ngôn ngữ bằng máy tính.)"
+        },
+        {
+          "term": "Vる ＋ までに",
+          "definition": "Ý nghĩa: Trước khi / chậm nhất là trước thời điểm V1 xảy ra.\n① 大学を卒業（そつぎょう）するまでに、タイへ行きたいです。(Tôi muốn đi Thái trước khi tốt nghiệp.)\n② 授業（じゅぎょう）が始まるまでに、これをコピーしてください。(Hãy copy cái này trước khi buổi học bắt đầu.)"
+        }
+      ]
+    },
+    {
+      "title": "JLPT N4 grammar · Unit 16",
+      "description": "7 mẫu ngữ pháp Unit 16. Cấu trúc, ý nghĩa và câu ví dụ.",
+      "tags": [
+        "grammar",
+        "jlpt-n4",
+        "japanese",
+        "tiếng-nhật"
+      ],
+      "visibility": "PUBLIC",
+      "cards": [
+        {
+          "term": "可能形（かのうけい）Thể khả năng",
+          "definition": "Ý nghĩa: Có thể làm gì đó. Trợ từ を chuyển thành が (に、で… giữ nguyên).\n① Nhóm 1 (u→e+ます): あいます ⇒ あえます / いきます ⇒ いけます\n② Nhóm 2 (ます→られます): ねます ⇒ ねられます\n③ Nhóm 3: きます ⇒ こられます / します ⇒ できます"
+        },
+        {
+          "term": "V1る まえに、V2 / Nの まえに、V2",
+          "definition": "Ý nghĩa: Trước khi làm V1 / trước N thì làm V2 (V1 luôn ở thể từ điển).\n① 寝るまえに、はをみがきます。(Trước khi đi ngủ thì tôi đánh răng.)\n② しょくじのまえに、手をあらいます。(Trước khi dùng bữa thì tôi rửa tay.)"
+        },
+        {
+          "term": "ふつう形 ＋ ので、〜（adjな / Nな ＋ ので、〜）",
+          "definition": "Ý nghĩa: Vì… nên… (diễn đạt lý do nhẹ nhàng, khách quan, lịch sự).\n① 今日はようじがあるので、はやく帰ります。(Vì có việc bận nên tôi về sớm.)\n② 分からないので、教えてください。(Vì tôi không hiểu nên hãy chỉ cho tôi được không.)"
+        },
+        {
+          "term": "Vるようになりました",
+          "definition": "Ý nghĩa: Đã trở nên có thể làm… (chuyển từ không thể sang có thể).\n① 漢字が読めるようになりました。(Giờ tôi có thể đọc được chữ Hán rồi.)\n② じてんしゃにのれるようになりました。(Giờ tôi có thể đi được xe đạp rồi.)"
+        },
+        {
+          "term": "A。ですから／だから B",
+          "definition": "Ý nghĩa: Vì vậy… (nêu kết quả, hệ quả đương nhiên của câu trước).\n① 今日は子どものたんじょうび。ですから、はやく帰ります。(Hôm nay là sinh nhật con tôi. Vì vậy, tôi về sớm.)\n② 時間がありません。だから、いそいでください。(Chúng ta không có thời gian nữa. Vì vậy, hãy nhanh lên.)"
+        },
+        {
+          "term": "Vます ＋ 方（かた）",
+          "definition": "Ý nghĩa: Cách làm… (phương pháp, cách thức thực hiện hành động).\n① 漢字の読み方（かた）を教えてください。(Hãy chỉ cho tôi cách đọc chữ Hán.)\n② このきかいのつかい方（かた）はむずかしいです。(Cách sử dụng cái máy này rất khó.)"
+        },
+        {
+          "term": "なんでも ＋ Vます",
+          "definition": "Ý nghĩa: Bất cứ điều gì / bất cứ vật gì / tất cả…\n① なんでも飲めます。(Tôi có thể uống tất cả mọi thứ.)\n② なんでも食べられます。(Tôi có thể ăn tất cả mọi thứ.)"
+        }
+      ]
+    },
+    {
+      "title": "JLPT N4 grammar · Unit 17",
+      "description": "4 mẫu ngữ pháp Unit 17. Cấu trúc, ý nghĩa và câu ví dụ.",
+      "tags": [
+        "grammar",
+        "jlpt-n4",
+        "japanese",
+        "tiếng-nhật"
+      ],
+      "visibility": "PUBLIC",
+      "cards": [
+        {
+          "term": "N1（人）は N2（人）に N3（もの）＋ あげます・さしあげます",
+          "definition": "Ý nghĩa: Ai đó tặng gì cho người khác (dùng さしあげます khi tặng cấp trên/tiền bối; không dùng khi người khác tặng cho mình).\n① 毎年、クリスマスには、子どもにいろいろなものをあげました。(Hàng năm, cứ vào giáng sinh tôi lại tặng bọn trẻ rất nhiều đồ.)\n② リさんはせんぱいに、かばんをさしあげました。(Li đã tặng tiền bối cái cặp.)"
+        },
+        {
+          "term": "N1（人）は N2（人）に/から N3（もの）＋ もらいます・いただきます",
+          "definition": "Ý nghĩa: Ai đó nhận được gì từ người khác (dùng いただきます khi nhận từ cấp trên/tiền bối).\n① 私は、日本に来るとき、いろいろな人からプレゼントをもらいました。(Khi đến Nhật, tôi đã nhận được quà từ rất nhiều người.)\n② リさんのたんじょうびに、先生に本をいただきました。(Vào sinh nhật của Li, Li đã nhận được sách từ thầy giáo.)"
+        },
+        {
+          "term": "N1（人）は 私・私の家族 に N3（もの）＋ くれます・くださいます",
+          "definition": "Ý nghĩa: Ai đó tặng gì cho TÔI / GIA ĐÌNH TÔI (dùng くださいます khi người tặng là cấp trên/tiền bối; có thể lược 「わたしに」).\n① 日本に来るとき、父は私にとけいをくれました。(Khi tôi đến Nhật, bố đã tặng tôi đồng hồ.)\n② 日本に来るとき、高校の先生は私に本をくださいました。(Khi tôi đến Nhật, giáo viên cấp 3 đã tặng tôi sách.)"
+        },
+        {
+          "term": "どれも・みんな",
+          "definition": "Ý nghĩa: Mọi thứ / tất cả… (どれも chỉ dùng cho vật; みんな dùng cho cả người và vật).\n① 父のプレゼントはすてきでした。母のプレゼントもすてきでした。➡ どれも/みんな、すてきでした。(Tất cả các món quà, món nào cũng rất đáng yêu.)"
+        }
+      ]
+    },
+    {
+      "title": "JLPT N4 grammar · Unit 18",
+      "description": "5 mẫu ngữ pháp Unit 18. Cấu trúc, ý nghĩa và câu ví dụ.",
+      "tags": [
+        "grammar",
+        "jlpt-n4",
+        "japanese",
+        "tiếng-nhật"
+      ],
+      "visibility": "PUBLIC",
+      "cards": [
+        {
+          "term": "N1(người nhận)は/が N2(người cho)に Vてもらいます",
+          "definition": "Ý nghĩa: Được ai đó làm gì cho (sau khi mình nhờ vả).\n① わたしはやまださんに宿題をなおしてもらいました。(Tôi được anh Yamada chữa bài tập cho.)\n② 先生に日本語をおしえてもらいました。(Tôi được thầy giáo dạy tiếng Nhật cho.)"
+        },
+        {
+          "term": "N1(người cho)は/が N2(tôi/người nhà tôi)に Vてくれます",
+          "definition": "Ý nghĩa: Ai đó tự nguyện làm gì cho tôi / gia đình tôi (không cần nhờ vả).\n① 友達はわたしに買い物をしてくれました。(Bạn mua đồ cho tôi.)\n② むらたさんはおかしを買ってくれました。(Chị Murata mua bánh kẹo cho tôi.)"
+        },
+        {
+          "term": "Vるために、〜 / Nのために、〜",
+          "definition": "Ý nghĩa: Để làm… / Vì… (diễn tả mục đích).\n① 日本へいくために、日本語を勉強しました。(Để đi Nhật tôi đã học tiếng Nhật.)\n② 家族のために、がんばります。(Vì gia đình nên tôi cố gắng.)"
+        },
+        {
+          "term": "い形（い→く）なります / な形 ＋ になります",
+          "definition": "Ý nghĩa: Trở nên / trở thành… (diễn tả sự biến đổi trạng thái).\n① 子どもは今大きくなりました。(Con tôi bây giờ đã trở nên cao lớn.)\n② かのじょはきれいになりました。(Cô ấy đã trở nên xinh đẹp.)"
+        },
+        {
+          "term": "Nは N（ばしょ）であります",
+          "definition": "Ý nghĩa: Sự kiện N được tổ chức / diễn ra tại địa điểm nào đó.\n① おまつりはおおさかであります。(Lễ hội được tổ chức tại Osaka.)\n② がっかいはシドニー大学であります。(Buổi hội thảo được tổ chức tại Sydney.)"
+        }
+      ]
+    }
+  ]
+}

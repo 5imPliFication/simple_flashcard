@@ -108,16 +108,16 @@ All JSON. Writes need the `X-XSRF-TOKEN` header (copied from the `XSRF-TOKEN` co
 
 ```
 src/main/java/com/simpleflashcard/
-  config/   security (CSP, CSRF, OAuth2), indexes, settings
-  auth/     Google sign-in → user record
-  session/  sessions stored in MongoDB
-  user/     users, handles, settings, profiles, account deletion
-  deck/     decks, per-card progress, /api/decks
-  study/    resumable sessions, answers, streaks
-  social/   likes, bookmarks, views, share links, reports, moderation
-  explore/  public deck search (Atlas Search or plain queries), popular tags
-  common/   errors, pagination, rate limiting
-src/main/resources/static/   the frontend (index.html, styles.css, js/)
+  controller/  REST endpoints (/api/...): decks, study, social, explore, profiles, admin
+  service/     business logic: decks, study & streaks, social, moderation, explore search, users
+  repository/  data access: users, MongoDB-backed HTTP sessions
+  model/       MongoDB documents and enums: Deck, User, StudySession, Report, ...
+  dto/         request/response records and PageResponse
+  security/    Google sign-in → user record, current user lookup, API guard (rate limits)
+  config/      Spring config: security (CSP, CSRF, OAuth2), sessions, indexes, Atlas Search, settings
+  exception/   ApiException and the problem+json handler
+  util/        small helpers (handle rules)
+src/main/resources/static/   the frontend (view: index.html, styles.css; js/app.js routes + views, js/store.js data, js/io.js import/export)
 src/main/resources/atlas/    the Atlas Search index definition
 src/test/java/               integration tests, dev launcher, dev sign-in
 docs/SETUP.md                Google + Atlas setup

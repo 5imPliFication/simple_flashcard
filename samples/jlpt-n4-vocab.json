@@ -1,0 +1,1020 @@
+{
+  "app": "simple-flashcard",
+  "version": 1,
+  "decks": [
+    {
+      "title": "JLPT N4 vocab · Unit 13",
+      "description": "39 từ vựng Unit 13 (Từ vựng chính + SE/chuyên ngành). Cách đọc, Kanji và nghĩa tiếng Việt.",
+      "tags": [
+        "vocab",
+        "jlpt-n4",
+        "japanese",
+        "tiếng-nhật"
+      ],
+      "visibility": "PUBLIC",
+      "cards": [
+        {
+          "term": "歯（は）",
+          "definition": "[Chính] răng\nĐọc: は · Kanji: 歯"
+        },
+        {
+          "term": "磨きます（みがきます）",
+          "definition": "[Chính] đánh (răng), chà\nĐọc: みがきます · Kanji: 磨きます"
+        },
+        {
+          "term": "シャワーを浴びます（シャワーをあびます）",
+          "definition": "[Chính] tắm (vòi hoa sen)\nĐọc: シャワーをあびます · Kanji: シャワーを浴びます"
+        },
+        {
+          "term": "もう一度（もういちど）",
+          "definition": "[Chính] một lần nữa\nĐọc: もういちど · Kanji: もう一度"
+        },
+        {
+          "term": "～時間目（～じかんめ）",
+          "definition": "[Chính] tiết thứ ~\nĐọc: ～じかんめ · Kanji: ～時間目"
+        },
+        {
+          "term": "明るい（あかるい）",
+          "definition": "[Chính] sáng\nĐọc: あかるい · Kanji: 明るい"
+        },
+        {
+          "term": "もう",
+          "definition": "[Chính] đã…rồi\nĐọc: もう"
+        },
+        {
+          "term": "暗い（くらい）",
+          "definition": "[Chính] tối\nĐọc: くらい · Kanji: 暗い"
+        },
+        {
+          "term": "こわい",
+          "definition": "[Chính] sợ\nĐọc: こわい"
+        },
+        {
+          "term": "うがいをします",
+          "definition": "[Chính] súc miệng\nĐọc: うがいをします"
+        },
+        {
+          "term": "実験をします（じっけんをします）",
+          "definition": "[Chính] làm thí nghiệm\nĐọc: じっけんをします · Kanji: 実験をします"
+        },
+        {
+          "term": "発表（はっぴょう）",
+          "definition": "[Chính] phát biểu\nĐọc: はっぴょう · Kanji: 発表"
+        },
+        {
+          "term": "準備をします（じゅんびをします）",
+          "definition": "[Chính] chuẩn bị\nĐọc: じゅんびをします · Kanji: 準備をします"
+        },
+        {
+          "term": "徹夜します（てつやします）",
+          "definition": "[Chính] thức đêm\nĐọc: てつやします · Kanji: 徹夜します"
+        },
+        {
+          "term": "着きます（つきます）",
+          "definition": "[Chính] đến\nĐọc: つきます · Kanji: 着きます"
+        },
+        {
+          "term": "そんなとき",
+          "definition": "[Chính] những lúc như thế\nĐọc: そんなとき"
+        },
+        {
+          "term": "始業時間（しぎょうじかん）",
+          "definition": "[SE] Thời gian bắt đầu làm việc\nĐọc: しぎょうじかん · Kanji: 始業時間"
+        },
+        {
+          "term": "部員（ぶいん）",
+          "definition": "[SE] Thành viên\nĐọc: ぶいん · Kanji: 部員"
+        },
+        {
+          "term": "朝礼（ちょうれい）",
+          "definition": "[SE] Họp giao ban\nĐọc: ちょうれい · Kanji: 朝礼"
+        },
+        {
+          "term": "行います（おこないます）",
+          "definition": "[SE] Tổ chức, tiến hành\nĐọc: おこないます · Kanji: 行います"
+        },
+        {
+          "term": "当番制（とうばんせい）",
+          "definition": "[SE] Chế độ luân phiên\nĐọc: とうばんせい · Kanji: 当番制"
+        },
+        {
+          "term": "決める（きめる）",
+          "definition": "[SE] Quyết định\nĐọc: きめる · Kanji: 決める"
+        },
+        {
+          "term": "大勢の人（おおぜいのひと）",
+          "definition": "[SE] Đông người\nĐọc: おおぜいのひと · Kanji: 大勢の人"
+        },
+        {
+          "term": "訓練（くんれん）",
+          "definition": "[SE] Huấn luyện\nĐọc: くんれん · Kanji: 訓練"
+        },
+        {
+          "term": "目的（もくてき）",
+          "definition": "[SE] Mục đích\nĐọc: もくてき · Kanji: 目的"
+        },
+        {
+          "term": "短時間（たんじかん）",
+          "definition": "[SE] Thời gian ngắn\nĐọc: たんじかん · Kanji: 短時間"
+        },
+        {
+          "term": "課題（かだい）",
+          "definition": "[SE] Vấn đề\nĐọc: かだい · Kanji: 課題"
+        },
+        {
+          "term": "対策（たいさく）",
+          "definition": "[SE] Giải pháp\nĐọc: たいさく · Kanji: 対策"
+        },
+        {
+          "term": "開発担当（かいはつたんとう）",
+          "definition": "[SE] Phụ trách phát triển\nĐọc: かいはつたんとう · Kanji: 開発担当"
+        },
+        {
+          "term": "部長（ぶちょう）",
+          "definition": "[SE] Trưởng phòng\nĐọc: ぶちょう · Kanji: 部長"
+        },
+        {
+          "term": "状況（じょうきょう）",
+          "definition": "[SE] Tình hình\nĐọc: じょうきょう · Kanji: 状況"
+        },
+        {
+          "term": "報告します（ほうこくします）",
+          "definition": "[SE] Báo cáo\nĐọc: ほうこくします · Kanji: 報告します"
+        },
+        {
+          "term": "出来上がる（できあがる）",
+          "definition": "[SE] Hoàn thành\nĐọc: できあがる · Kanji: 出来上がる"
+        },
+        {
+          "term": "製品（せいひん）",
+          "definition": "[SE] Sản phẩm\nĐọc: せいひん · Kanji: 製品"
+        },
+        {
+          "term": "休憩（きゅうけい）",
+          "definition": "[SE] Nghỉ giải lao\nĐọc: きゅうけい · Kanji: 休憩"
+        },
+        {
+          "term": "予定（よてい）",
+          "definition": "[Bổ sung] dự định\nĐọc: よてい · Kanji: 予定"
+        },
+        {
+          "term": "寸法（すんぽう）",
+          "definition": "[Bổ sung] kích thước\nĐọc: すんぽう · Kanji: 寸法"
+        },
+        {
+          "term": "図面と違います（ずめんとちがいます）",
+          "definition": "[Bổ sung] khác với bản vẽ\nĐọc: ずめんとちがいます · Kanji: 図面と違います"
+        },
+        {
+          "term": "戻ります（もどります）",
+          "definition": "[Bổ sung] quay trở lại\nĐọc: もどります · Kanji: 戻ります"
+        }
+      ]
+    },
+    {
+      "title": "JLPT N4 vocab · Unit 14",
+      "description": "33 từ vựng Unit 14 (Từ vựng chính + SE/chuyên ngành). Cách đọc, Kanji và nghĩa tiếng Việt.",
+      "tags": [
+        "vocab",
+        "jlpt-n4",
+        "japanese",
+        "tiếng-nhật"
+      ],
+      "visibility": "PUBLIC",
+      "cards": [
+        {
+          "term": "趣味（しゅみ）",
+          "definition": "[Chính] sở thích\nĐọc: しゅみ · Kanji: 趣味"
+        },
+        {
+          "term": "Jポップ",
+          "definition": "[Chính] J-pop\nĐọc: Jポップ"
+        },
+        {
+          "term": "始めます（はじめます）",
+          "definition": "[Chính] bắt đầu\nĐọc: はじめます · Kanji: 始めます"
+        },
+        {
+          "term": "生のN（なまのN）",
+          "definition": "[Chính] N tươi, sống\nĐọc: なまのN · Kanji: 生のN"
+        },
+        {
+          "term": "モーツァルト",
+          "definition": "[Chính] Mozart\nĐọc: モーツァルト"
+        },
+        {
+          "term": "習っています（ならっています）",
+          "definition": "[Chính] học\nĐọc: ならっています · Kanji: 習っています"
+        },
+        {
+          "term": "バンド",
+          "definition": "[Chính] ban nhạc\nĐọc: バンド"
+        },
+        {
+          "term": "ベース",
+          "definition": "[Chính] bass\nĐọc: ベース"
+        },
+        {
+          "term": "（ピアノを）ひきます",
+          "definition": "[Chính] chơi (piano)\nĐọc: （ピアノを）ひきます"
+        },
+        {
+          "term": "曲（きょく）",
+          "definition": "[Chính] bản nhạc\nĐọc: きょく · Kanji: 曲"
+        },
+        {
+          "term": "演奏します（えんそうします）",
+          "definition": "[Chính] diễn\nĐọc: えんそうします · Kanji: 演奏します"
+        },
+        {
+          "term": "小学生（しょうがくせい）",
+          "definition": "[SE] Học sinh tiểu học\nĐọc: しょうがくせい · Kanji: 小学生"
+        },
+        {
+          "term": "情報処理工学科（じょうほうしょりこうがくか）",
+          "definition": "[SE] Khoa công nghệ thông tin\nĐọc: じょうほうしょりこうがくか · Kanji: 情報処理工学科"
+        },
+        {
+          "term": "開発（かいはつ）",
+          "definition": "[SE] Phát triển\nĐọc: かいはつ · Kanji: 開発"
+        },
+        {
+          "term": "プログラム言語（プログラムげんご）",
+          "definition": "[SE] Ngôn ngữ lập trình\nĐọc: プログラムげんご · Kanji: プログラム言語"
+        },
+        {
+          "term": "知識（ちしき）",
+          "definition": "[SE] Tri thức, kiến thức\nĐọc: ちしき · Kanji: 知識"
+        },
+        {
+          "term": "身につけます（みにつけます）",
+          "definition": "[SE] Tiếp thu (kiến thức)\nĐọc: みにつけます · Kanji: 身につけます"
+        },
+        {
+          "term": "気が付きます（きがつきます）",
+          "definition": "[SE] Chú ý, nhận ra\nĐọc: きがつきます · Kanji: 気が付きます"
+        },
+        {
+          "term": "技術（ぎじゅつ）",
+          "definition": "[SE] Kỹ thuật\nĐọc: ぎじゅつ · Kanji: 技術"
+        },
+        {
+          "term": "悩み（なやみ）",
+          "definition": "[SE] Sự phiền não\nĐọc: なやみ · Kanji: 悩み"
+        },
+        {
+          "term": "出来上がります（できあがります）",
+          "definition": "[SE] Hoàn thành, làm xong\nĐọc: できあがります · Kanji: 出来上がります"
+        },
+        {
+          "term": "解決（かいけつ）",
+          "definition": "[SE] Giải quyết\nĐọc: かいけつ · Kanji: 解決"
+        },
+        {
+          "term": "楽（らく）",
+          "definition": "[SE] Thoải mái\nĐọc: らく · Kanji: 楽"
+        },
+        {
+          "term": "社会問題（しゃかいもんだい）",
+          "definition": "[SE] Vấn đề xã hội\nĐọc: しゃかいもんだい · Kanji: 社会問題"
+        },
+        {
+          "term": "介護（かいご）",
+          "definition": "[SE] Điều dưỡng\nĐọc: かいご · Kanji: 介護"
+        },
+        {
+          "term": "医療（いりょう）",
+          "definition": "[SE] Chữa trị, y tế\nĐọc: いりょう · Kanji: 医療"
+        },
+        {
+          "term": "人手不足（ひとでぶそく）",
+          "definition": "[SE] Thiếu nhân lực\nĐọc: ひとでぶそく · Kanji: 人手不足"
+        },
+        {
+          "term": "喜びます（よろこびます）",
+          "definition": "[SE] Vui\nĐọc: よろこびます · Kanji: 喜びます"
+        },
+        {
+          "term": "やりがいがあります",
+          "definition": "[Bổ sung] có ý nghĩa, đáng để làm\nĐọc: やりがいがあります"
+        },
+        {
+          "term": "以外（いがい）",
+          "definition": "[Bổ sung] ngoài ra, ngoài trừ\nĐọc: いがい · Kanji: 以外"
+        },
+        {
+          "term": "旧市街（きゅうしがい）",
+          "definition": "[Bổ sung] phố cổ\nĐọc: きゅうしがい · Kanji: 旧市街"
+        },
+        {
+          "term": "シンプルな",
+          "definition": "[Bổ sung] đơn giản\nĐọc: シンプルな"
+        },
+        {
+          "term": "つながります",
+          "definition": "[Bổ sung] liên quan, kết nối\nĐọc: つながります"
+        }
+      ]
+    },
+    {
+      "title": "JLPT N4 vocab · Unit 15",
+      "description": "60 từ vựng Unit 15 (Từ vựng chính + SE/chuyên ngành). Cách đọc, Kanji và nghĩa tiếng Việt.",
+      "tags": [
+        "vocab",
+        "jlpt-n4",
+        "japanese",
+        "tiếng-nhật"
+      ],
+      "visibility": "PUBLIC",
+      "cards": [
+        {
+          "term": "専門（せんもん）",
+          "definition": "[Chính] chuyên môn\nĐọc: せんもん · Kanji: 専門"
+        },
+        {
+          "term": "情報工学（じょうほうこうがく）",
+          "definition": "[Chính] kỹ thuật thông tin\nĐọc: じょうほうこうがく · Kanji: 情報工学"
+        },
+        {
+          "term": "卒業します（そつぎょうします）",
+          "definition": "[Chính] tốt nghiệp\nĐọc: そつぎょうします · Kanji: 卒業します"
+        },
+        {
+          "term": "進みます（すすみます）",
+          "definition": "[Chính] học lên\nĐọc: すすみます · Kanji: 進みます"
+        },
+        {
+          "term": "将来（しょうらい）",
+          "definition": "[Chính] tương lai\nĐọc: しょうらい · Kanji: 将来"
+        },
+        {
+          "term": "情報通信（じょうほうつうしん）",
+          "definition": "[Chính] công nghệ thông tin\nĐọc: じょうほうつうしん · Kanji: 情報通信"
+        },
+        {
+          "term": "博士課程（はかせかてい）",
+          "definition": "[Chính] khóa học tiến sĩ\nĐọc: はかせかてい · Kanji: 博士課程"
+        },
+        {
+          "term": "博士号（はかせごう）",
+          "definition": "[Chính] bằng tiến sĩ\nĐọc: はかせごう · Kanji: 博士号"
+        },
+        {
+          "term": "なります",
+          "definition": "[Chính] trở thành, trở nên\nĐọc: なります"
+        },
+        {
+          "term": "就職します（しゅうしょくします）",
+          "definition": "[Chính] xin việc\nĐọc: しゅうしょくします · Kanji: 就職します"
+        },
+        {
+          "term": "決めます（きめます）",
+          "definition": "[Chính] quyết định\nĐọc: きめます · Kanji: 決めます"
+        },
+        {
+          "term": "関係（かんけい）",
+          "definition": "[Chính] quan hệ, liên quan\nĐọc: かんけい · Kanji: 関係"
+        },
+        {
+          "term": "エンターテインメント",
+          "definition": "[Chính] giải trí\nĐọc: エンターテインメント"
+        },
+        {
+          "term": "あらわれます",
+          "definition": "[Chính] gặp được ai đó (xuất hiện)\nĐọc: あらわれます"
+        },
+        {
+          "term": "たぶん",
+          "definition": "[Chính] có lẽ\nĐọc: たぶん"
+        },
+        {
+          "term": "続けます（つづけます）",
+          "definition": "[Chính] tiếp tục\nĐọc: つづけます · Kanji: 続けます"
+        },
+        {
+          "term": "システム工学（システムこうがく）",
+          "definition": "[Chính] kỹ thuật hệ thống\nĐọc: システムこうがく · Kanji: システム工学"
+        },
+        {
+          "term": "言語理解（げんごりかい）",
+          "definition": "[Chính] hiểu ngôn ngữ\nĐọc: げんごりかい · Kanji: 言語理解"
+        },
+        {
+          "term": "人間（にんげん）",
+          "definition": "[Chính] con người\nĐọc: にんげん · Kanji: 人間"
+        },
+        {
+          "term": "コミュニケーション",
+          "definition": "[Chính] giao tiếp\nĐọc: コミュニケーション"
+        },
+        {
+          "term": "ロボット",
+          "definition": "[Chính] rô bốt\nĐọc: ロボット"
+        },
+        {
+          "term": "進学します（しんがくします）",
+          "definition": "[Chính] học lên cao\nĐọc: しんがくします · Kanji: 進学します"
+        },
+        {
+          "term": "相手（あいて）",
+          "definition": "[Chính] đối phương, đối tượng\nĐọc: あいて · Kanji: 相手"
+        },
+        {
+          "term": "女性（じょせい）",
+          "definition": "[Chính] phụ nữ\nĐọc: じょせい · Kanji: 女性"
+        },
+        {
+          "term": "家事（かじ）",
+          "definition": "[Chính] việc nhà\nĐọc: かじ · Kanji: 家事"
+        },
+        {
+          "term": "育児（いくじ）",
+          "definition": "[Chính] nuôi dạy con\nĐọc: いくじ · Kanji: 育児"
+        },
+        {
+          "term": "種類（しゅるい）",
+          "definition": "[SE] Loại, type\nĐọc: しゅるい · Kanji: 種類"
+        },
+        {
+          "term": "キャリア",
+          "definition": "[SE] Nghề nghiệp\nĐọc: キャリア"
+        },
+        {
+          "term": "データ",
+          "definition": "[SE] Dữ liệu\nĐọc: データ"
+        },
+        {
+          "term": "分析（ぶんせき）",
+          "definition": "[SE] Phân tích\nĐọc: ぶんせき · Kanji: 分析"
+        },
+        {
+          "term": "行う（おこなう）",
+          "definition": "[SE] Tiến hành, thực hiện\nĐọc: おこなう · Kanji: 行う"
+        },
+        {
+          "term": "開発（かいはつ）",
+          "definition": "[SE] Khai thác, phát triển\nĐọc: かいはつ · Kanji: 開発"
+        },
+        {
+          "term": "技術（ぎじゅつ）",
+          "definition": "[SE] Kỹ thuật\nĐọc: ぎじゅつ · Kanji: 技術"
+        },
+        {
+          "term": "詳しい（くわしい）",
+          "definition": "[SE] Chi tiết\nĐọc: くわしい · Kanji: 詳しい"
+        },
+        {
+          "term": "先進技術（せんしんぎじゅつ）",
+          "definition": "[SE] Kỹ thuật tiên tiến\nĐọc: せんしんぎじゅつ · Kanji: 先進技術"
+        },
+        {
+          "term": "悩み（なやみ）",
+          "definition": "[SE] Trăn trở, phiền não\nĐọc: なやみ · Kanji: 悩み"
+        },
+        {
+          "term": "課題（かだい）",
+          "definition": "[SE] Chủ đề, đề tài\nĐọc: かだい · Kanji: 課題"
+        },
+        {
+          "term": "解決（かいけつ）",
+          "definition": "[SE] Sự giải quyết\nĐọc: かいけつ · Kanji: 解決"
+        },
+        {
+          "term": "提案（ていあん）",
+          "definition": "[SE] Sự đề xuất\nĐọc: ていあん · Kanji: 提案"
+        },
+        {
+          "term": "目指す（めざす）",
+          "definition": "[SE] Nhắm đến mục tiêu\nĐọc: めざす · Kanji: 目指す"
+        },
+        {
+          "term": "重要（じゅうよう）",
+          "definition": "[SE] Quan trọng, trọng yếu\nĐọc: じゅうよう · Kanji: 重要"
+        },
+        {
+          "term": "いる",
+          "definition": "[SE] Cần thiết\nĐọc: いる"
+        },
+        {
+          "term": "手順（てじゅん）",
+          "definition": "[SE] Tiến trình, thủ tục\nĐọc: てじゅん · Kanji: 手順"
+        },
+        {
+          "term": "経験（けいけん）",
+          "definition": "[SE] Kinh nghiệm\nĐọc: けいけん · Kanji: 経験"
+        },
+        {
+          "term": "貴重な（きちょうな）",
+          "definition": "[SE] Quý giá, quý trọng\nĐọc: きちょうな · Kanji: 貴重な"
+        },
+        {
+          "term": "与える（あたえる）",
+          "definition": "[SE] Đưa ra, đưa cho, giao cho\nĐọc: あたえる · Kanji: 与える"
+        },
+        {
+          "term": "一生懸命（いっしょうけんめい）",
+          "definition": "[SE] Chăm chỉ, cố gắng hết sức\nĐọc: いっしょうけんめい · Kanji: 一生懸命"
+        },
+        {
+          "term": "あらゆる",
+          "definition": "[SE] Mọi thứ, tất cả\nĐọc: あらゆる"
+        },
+        {
+          "term": "組み合わせる（くみあわせる）",
+          "definition": "[SE] Liên kết, kết hợp\nĐọc: くみあわせる · Kanji: 組み合わせる"
+        },
+        {
+          "term": "みにつける",
+          "definition": "[SE] Tiếp thu, lĩnh hội\nĐọc: みにつける"
+        },
+        {
+          "term": "優秀な（ゆうしゅうな）",
+          "definition": "[SE] Sự ưu tú\nĐọc: ゆうしゅうな · Kanji: 優秀な"
+        },
+        {
+          "term": "認める（みとめる）",
+          "definition": "[SE] Thừa nhận, chấp nhận\nĐọc: みとめる · Kanji: 認める"
+        },
+        {
+          "term": "仲間（なかま）",
+          "definition": "[SE] Bạn bè, đồng nghiệp\nĐọc: なかま · Kanji: 仲間"
+        },
+        {
+          "term": "評価（ひょうか）",
+          "definition": "[SE] Đánh giá\nĐọc: ひょうか · Kanji: 評価"
+        },
+        {
+          "term": "心配（しんぱい）",
+          "definition": "[Bổ sung] lo lắng\nĐọc: しんぱい · Kanji: 心配"
+        },
+        {
+          "term": "担当します（たんとうします）",
+          "definition": "[Bổ sung] phụ trách, đảm nhiệm\nĐọc: たんとうします · Kanji: 担当します"
+        },
+        {
+          "term": "建築士（けんちくし）",
+          "definition": "[Bổ sung] kiến trúc sư\nĐọc: けんちくし · Kanji: 建築士"
+        },
+        {
+          "term": "目標（もくひょう）",
+          "definition": "[Bổ sung] mục tiêu\nĐọc: もくひょう · Kanji: 目標"
+        },
+        {
+          "term": "しっかり",
+          "definition": "[Bổ sung] kỹ càng, nghiêm túc, chắc chắn\nĐọc: しっかり"
+        },
+        {
+          "term": "頑張ります（がんばります）",
+          "definition": "[Bổ sung] cố gắng\nĐọc: がんばります · Kanji: 頑張ります"
+        }
+      ]
+    },
+    {
+      "title": "JLPT N4 vocab · Unit 16",
+      "description": "34 từ vựng Unit 16 (Từ vựng chính + SE/chuyên ngành). Cách đọc, Kanji và nghĩa tiếng Việt.",
+      "tags": [
+        "vocab",
+        "jlpt-n4",
+        "japanese",
+        "tiếng-nhật"
+      ],
+      "visibility": "PUBLIC",
+      "cards": [
+        {
+          "term": "～系（～けい）",
+          "definition": "[Chính] gốc ~\nĐọc: ～けい · Kanji: ～系"
+        },
+        {
+          "term": "漢字（かんじ）",
+          "definition": "[Chính] Hán tự\nĐọc: かんじ · Kanji: 漢字"
+        },
+        {
+          "term": "意味（いみ）",
+          "definition": "[Chính] ý nghĩa\nĐọc: いみ · Kanji: 意味"
+        },
+        {
+          "term": "だいたい",
+          "definition": "[Chính] hầu hết\nĐọc: だいたい"
+        },
+        {
+          "term": "うまい",
+          "definition": "[Chính] làm gì tốt / ngon\nĐọc: うまい"
+        },
+        {
+          "term": "ヘルシーな",
+          "definition": "[Chính] tốt cho sức khoẻ\nĐọc: ヘルシーな"
+        },
+        {
+          "term": "天ぷら（てんぷら）",
+          "definition": "[Chính] Tempura\nĐọc: てんぷら · Kanji: 天ぷら"
+        },
+        {
+          "term": "お好み焼き（おこのみやき）",
+          "definition": "[Chính] Okonomiyaki\nĐọc: おこのみやき · Kanji: お好み焼き"
+        },
+        {
+          "term": "たこ焼き（たこやき）",
+          "definition": "[Chính] Takoyaki\nĐọc: たこやき · Kanji: たこ焼き"
+        },
+        {
+          "term": "何でも（なんでも）",
+          "definition": "[Chính] cái gì cũng\nĐọc: なんでも · Kanji: 何でも"
+        },
+        {
+          "term": "納豆（なっとう）",
+          "definition": "[Chính] đậu lên men, natto\nĐọc: なっとう · Kanji: 納豆"
+        },
+        {
+          "term": "におい",
+          "definition": "[Chính] mùi\nĐọc: におい"
+        },
+        {
+          "term": "ひどい（におい）",
+          "definition": "[Chính] ghê\nĐọc: ひどい（におい）"
+        },
+        {
+          "term": "料理をします（りょうりをします）",
+          "definition": "[Chính] nấu ăn\nĐọc: りょうりをします · Kanji: 料理をします"
+        },
+        {
+          "term": "得意な（とくいな）",
+          "definition": "[Chính] ưa thích / sở trường\nĐọc: とくいな · Kanji: 得意な"
+        },
+        {
+          "term": "カレー",
+          "definition": "[Chính] cà ri\nĐọc: カレー"
+        },
+        {
+          "term": "インド",
+          "definition": "[Chính] Ấn Độ\nĐọc: インド"
+        },
+        {
+          "term": "タイ",
+          "definition": "[Chính] Thái Lan\nĐọc: タイ"
+        },
+        {
+          "term": "シンプルな",
+          "definition": "[Chính] đơn giản\nĐọc: シンプルな"
+        },
+        {
+          "term": "シーフード",
+          "definition": "[Chính] hải sản\nĐọc: シーフード"
+        },
+        {
+          "term": "トマトソース",
+          "definition": "[Chính] sốt cà chua\nĐọc: トマトソース"
+        },
+        {
+          "term": "流行（りゅうこう）",
+          "definition": "[SE] Sự thịnh hành\nĐọc: りゅうこう · Kanji: 流行"
+        },
+        {
+          "term": "仕事（しごと）",
+          "definition": "[SE] Công việc\nĐọc: しごと · Kanji: 仕事"
+        },
+        {
+          "term": "仕方（しかた）",
+          "definition": "[SE] Cách làm\nĐọc: しかた · Kanji: 仕方"
+        },
+        {
+          "term": "以降（いこう）",
+          "definition": "[SE] Từ…trở về sau/trở đi\nĐọc: いこう · Kanji: 以降"
+        },
+        {
+          "term": "議論（ぎろん）",
+          "definition": "[SE] Nghị luận, sự tranh luận\nĐọc: ぎろん · Kanji: 議論"
+        },
+        {
+          "term": "前後（ぜんご）",
+          "definition": "[SE] Phía trước và phía sau\nĐọc: ぜんご · Kanji: 前後"
+        },
+        {
+          "term": "雑談（ざつだん）",
+          "definition": "[SE] Nói chuyện phiếm\nĐọc: ざつだん · Kanji: 雑談"
+        },
+        {
+          "term": "親しい（したしい）",
+          "definition": "[SE] Thân mật, gần gũi\nĐọc: したしい · Kanji: 親しい"
+        },
+        {
+          "term": "距離（きょり）",
+          "definition": "[SE] Cự ly, khoảng cách\nĐọc: きょり · Kanji: 距離"
+        },
+        {
+          "term": "冗談（じょうだん）",
+          "definition": "[SE] Trò đùa, câu chuyện vui\nĐọc: じょうだん · Kanji: 冗談"
+        },
+        {
+          "term": "雰囲気（ふんいき）",
+          "definition": "[SE] Bầu không khí, tâm trạng\nĐọc: ふんいき · Kanji: 雰囲気"
+        },
+        {
+          "term": "リモート",
+          "definition": "[SE] Điều khiển từ xa\nĐọc: リモート"
+        },
+        {
+          "term": "柔らかい（やわらかい）",
+          "definition": "[SE] Mềm dẻo, linh hoạt\nĐọc: やわらかい · Kanji: 柔らかい"
+        }
+      ]
+    },
+    {
+      "title": "JLPT N4 vocab · Unit 17",
+      "description": "30 từ vựng Unit 17 (Từ vựng chính + SE/chuyên ngành). Cách đọc, Kanji và nghĩa tiếng Việt.",
+      "tags": [
+        "vocab",
+        "jlpt-n4",
+        "japanese",
+        "tiếng-nhật"
+      ],
+      "visibility": "PUBLIC",
+      "cards": [
+        {
+          "term": "プレゼント",
+          "definition": "[Chính] món quà\nĐọc: プレゼント"
+        },
+        {
+          "term": "もらいます",
+          "definition": "[Chính] nhận\nĐọc: もらいます"
+        },
+        {
+          "term": "くれます",
+          "definition": "[Chính] cho tôi/gia đình tôi/bạn thân tôi,...\nĐọc: くれます"
+        },
+        {
+          "term": "スカーフ",
+          "definition": "[Chính] khăn quàng\nĐọc: スカーフ"
+        },
+        {
+          "term": "バッグ",
+          "definition": "[Chính] túi xách\nĐọc: バッグ"
+        },
+        {
+          "term": "どれも",
+          "definition": "[Chính] mọi thứ\nĐọc: どれも"
+        },
+        {
+          "term": "うれしい",
+          "definition": "[Chính] vui\nĐọc: うれしい"
+        },
+        {
+          "term": "親戚（しんせき）",
+          "definition": "[Chính] họ hàng\nĐọc: しんせき · Kanji: 親戚"
+        },
+        {
+          "term": "おじさん",
+          "definition": "[Chính] chú, bác\nĐọc: おじさん"
+        },
+        {
+          "term": "おこづかい",
+          "definition": "[Chính] tiền tiêu vặt\nĐọc: おこづかい"
+        },
+        {
+          "term": "誕生日（たんじょうび）",
+          "definition": "[Chính] sinh nhật\nĐọc: たんじょうび · Kanji: 誕生日"
+        },
+        {
+          "term": "ベルト",
+          "definition": "[Chính] dây nịt\nĐọc: ベルト"
+        },
+        {
+          "term": "ネクタイ",
+          "definition": "[Chính] cà vạt\nĐọc: ネクタイ"
+        },
+        {
+          "term": "ハンカチ",
+          "definition": "[Chính] khăn mùi xoa, khăn bỏ túi\nĐọc: ハンカチ"
+        },
+        {
+          "term": "サイフ",
+          "definition": "[Chính] bóp\nĐọc: サイフ"
+        },
+        {
+          "term": "あげます",
+          "definition": "[Chính] cho\nĐọc: あげます"
+        },
+        {
+          "term": "人形（にんぎょう）",
+          "definition": "[Chính] búp bê\nĐọc: にんぎょう · Kanji: 人形"
+        },
+        {
+          "term": "おもちゃ",
+          "definition": "[Chính] đồ chơi\nĐọc: おもちゃ"
+        },
+        {
+          "term": "絵本（えほん）",
+          "definition": "[Chính] sách có tranh vẽ\nĐọc: えほん · Kanji: 絵本"
+        },
+        {
+          "term": "はいります（しょうがっこうに）",
+          "definition": "[Chính] vào (trường tiểu học)\nĐọc: はいります（しょうがっこうに）"
+        },
+        {
+          "term": "商談（しょうだん）",
+          "definition": "[SE] Đàm phán, thương thảo\nĐọc: しょうだん · Kanji: 商談"
+        },
+        {
+          "term": "コンペ",
+          "definition": "[SE] Cuộc thi\nĐọc: コンペ"
+        },
+        {
+          "term": "参加（さんか）",
+          "definition": "[SE] Tham gia\nĐọc: さんか · Kanji: 参加"
+        },
+        {
+          "term": "受注（じゅちゅう）",
+          "definition": "[SE] Tiếp nhận (đơn đặt hàng,..)\nĐọc: じゅちゅう · Kanji: 受注"
+        },
+        {
+          "term": "ボーナス",
+          "definition": "[SE] Thưởng\nĐọc: ボーナス"
+        },
+        {
+          "term": "ご馳走します（ごちそうします）",
+          "definition": "[SE] Mời\nĐọc: ごちそうします · Kanji: ご馳走します"
+        },
+        {
+          "term": "評価します（ひょうかします）",
+          "definition": "[SE] Đánh giá\nĐọc: ひょうかします · Kanji: 評価します"
+        },
+        {
+          "term": "上司（じょうし）",
+          "definition": "[SE] Cấp trên\nĐọc: じょうし · Kanji: 上司"
+        },
+        {
+          "term": "絶対（ぜったい）",
+          "definition": "[SE] Nhất định, tuyệt đối\nĐọc: ぜったい · Kanji: 絶対"
+        },
+        {
+          "term": "成功（せいこう）",
+          "definition": "[SE] Thành công\nĐọc: せいこう · Kanji: 成功"
+        }
+      ]
+    },
+    {
+      "title": "JLPT N4 vocab · Unit 18",
+      "description": "38 từ vựng Unit 18 (Từ vựng chính + SE/chuyên ngành). Cách đọc, Kanji và nghĩa tiếng Việt.",
+      "tags": [
+        "vocab",
+        "jlpt-n4",
+        "japanese",
+        "tiếng-nhật"
+      ],
+      "visibility": "PUBLIC",
+      "cards": [
+        {
+          "term": "助けます（たすけます）",
+          "definition": "[Chính] giúp đỡ\nĐọc: たすけます · Kanji: 助けます"
+        },
+        {
+          "term": "大使館（たいしかん）",
+          "definition": "[Chính] Đại sứ quán\nĐọc: たいしかん · Kanji: 大使館"
+        },
+        {
+          "term": "パッキング",
+          "definition": "[Chính] đóng gói\nĐọc: パッキング"
+        },
+        {
+          "term": "出発（しゅっぱつ）",
+          "definition": "[Chính] xuất phát\nĐọc: しゅっぱつ · Kanji: 出発"
+        },
+        {
+          "term": "空港（くうこう）",
+          "definition": "[Chính] sân bay\nĐọc: くうこう · Kanji: 空港"
+        },
+        {
+          "term": "チェックイン・カウンター",
+          "definition": "[Chính] quầy làm thủ tục/check in\nĐọc: チェックイン・カウンター"
+        },
+        {
+          "term": "スーツケース",
+          "definition": "[Chính] hành lý\nĐọc: スーツケース"
+        },
+        {
+          "term": "運びます（はこびます）",
+          "definition": "[Chính] mang\nĐọc: はこびます · Kanji: 運びます"
+        },
+        {
+          "term": "見送ります（みおくります）",
+          "definition": "[Chính] tiễn\nĐọc: みおくります · Kanji: 見送ります"
+        },
+        {
+          "term": "別れます（わかれます）",
+          "definition": "[Chính] chia tay\nĐọc: わかれます · Kanji: 別れます"
+        },
+        {
+          "term": "接続（せつぞく）",
+          "definition": "[Chính] kết nối\nĐọc: せつぞく · Kanji: 接続"
+        },
+        {
+          "term": "仕方（しかた）",
+          "definition": "[Chính] cách\nĐọc: しかた · Kanji: 仕方"
+        },
+        {
+          "term": "荷物（にもつ）",
+          "definition": "[Chính] hành lý\nĐọc: にもつ · Kanji: 荷物"
+        },
+        {
+          "term": "連れていきます（つれていきます）",
+          "definition": "[Chính] đưa đi\nĐọc: つれていきます · Kanji: 連れていきます"
+        },
+        {
+          "term": "切符（きっぷ）",
+          "definition": "[Chính] vé\nĐọc: きっぷ · Kanji: 切符"
+        },
+        {
+          "term": "プリペイドカード",
+          "definition": "[Chính] thẻ trả trước\nĐọc: プリペイドカード"
+        },
+        {
+          "term": "学会（がっかい）",
+          "definition": "[Chính] hội thảo khoa học\nĐọc: がっかい · Kanji: 学会"
+        },
+        {
+          "term": "出席します（しゅっせきします）",
+          "definition": "[Chính] tham dự\nĐọc: しゅっせきします · Kanji: 出席します"
+        },
+        {
+          "term": "オーストラリア",
+          "definition": "[Chính] Úc\nĐọc: オーストラリア"
+        },
+        {
+          "term": "初めて（はじめて）",
+          "definition": "[Chính] lần đầu tiên\nĐọc: はじめて · Kanji: 初めて"
+        },
+        {
+          "term": "同僚（どうりょう）",
+          "definition": "[Chính] đồng nghiệp\nĐọc: どうりょう · Kanji: 同僚"
+        },
+        {
+          "term": "地図（ちず）",
+          "definition": "[Chính] bản đồ\nĐọc: ちず · Kanji: 地図"
+        },
+        {
+          "term": "場所（ばしょ）",
+          "definition": "[Chính] vị trí\nĐọc: ばしょ · Kanji: 場所"
+        },
+        {
+          "term": "市内（しない）",
+          "definition": "[Chính] trong thành phố\nĐọc: しない · Kanji: 市内"
+        },
+        {
+          "term": "観光スポット（かんこうスポット）",
+          "definition": "[Chính] điểm du lịch\nĐọc: かんこうスポット · Kanji: 観光スポット"
+        },
+        {
+          "term": "歴史的な（れきしてきな）",
+          "definition": "[Chính] mang tính lịch sử\nĐọc: れきしてきな · Kanji: 歴史的な"
+        },
+        {
+          "term": "チームワーク",
+          "definition": "[SE] Làm việc nhóm\nĐọc: チームワーク"
+        },
+        {
+          "term": "助け合います（たすけあいます）",
+          "definition": "[SE] Giúp đỡ lẫn nhau\nĐọc: たすけあいます · Kanji: 助け合います"
+        },
+        {
+          "term": "解決（かいけつ）",
+          "definition": "[SE] Giải quyết\nĐọc: かいけつ · Kanji: 解決"
+        },
+        {
+          "term": "大事（だいじ）",
+          "definition": "[SE] Quan trọng\nĐọc: だいじ · Kanji: 大事"
+        },
+        {
+          "term": "生産性（せいさんせい）",
+          "definition": "[SE] Năng suất, hiệu suất\nĐọc: せいさんせい · Kanji: 生産性"
+        },
+        {
+          "term": "上がります（あがります）",
+          "definition": "[SE] Tăng\nĐọc: あがります · Kanji: 上がります"
+        },
+        {
+          "term": "振り返り会（ふりかえりかい）",
+          "definition": "[SE] Buổi review\nĐọc: ふりかえりかい · Kanji: 振り返り会"
+        },
+        {
+          "term": "実際の現場（じっさいのげんば）",
+          "definition": "[SE] Hiện trường thực tế\nĐọc: じっさいのげんば · Kanji: 実際の現場"
+        },
+        {
+          "term": "Keep / Problem / Try（KPT）",
+          "definition": "[SE] Phương pháp review: Keep (duy trì), Problem (vấn đề cần giải quyết), Try (việc thử tiếp theo)\nĐọc: KPT · Kanji: Keep / Problem / Try"
+        },
+        {
+          "term": "成果（せいか）",
+          "definition": "[SE] Thành quả\nĐọc: せいか · Kanji: 成果"
+        },
+        {
+          "term": "改善策（かいぜんさく）",
+          "definition": "[SE] Chính sách cải tiến\nĐọc: かいぜんさく · Kanji: 改善策"
+        },
+        {
+          "term": "発表します（はっぴょうします）",
+          "definition": "[SE] Phát biểu\nĐọc: はっぴょうします · Kanji: 発表します"
+        }
+      ]
+    }
+  ]
+}

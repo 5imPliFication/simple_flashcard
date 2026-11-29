@@ -12,13 +12,13 @@ import org.springframework.data.mongodb.core.index.Index;
 import org.springframework.data.mongodb.core.index.PartialIndexFilter;
 import org.springframework.stereotype.Component;
 
-import com.simpleflashcard.deck.Deck;
-import com.simpleflashcard.deck.DeckProgress;
-import com.simpleflashcard.session.MongoSessionRepository;
-import com.simpleflashcard.social.Report;
-import com.simpleflashcard.study.StudyDay;
-import com.simpleflashcard.study.StudySession;
-import com.simpleflashcard.user.User;
+import com.simpleflashcard.model.Deck;
+import com.simpleflashcard.model.DeckProgress;
+import com.simpleflashcard.repository.MongoSessionRepository;
+import com.simpleflashcard.model.Report;
+import com.simpleflashcard.model.StudyDay;
+import com.simpleflashcard.model.StudySession;
+import com.simpleflashcard.model.User;
 
 /** Creates the indexes at startup. Creating an index that already exists is a no-op. */
 @Component

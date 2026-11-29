@@ -24,7 +24,7 @@ import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
-import com.simpleflashcard.user.UserService;
+import com.simpleflashcard.service.UserService;
 
 /**
  * Explore through the real Atlas Search engine (mongodb-atlas-local), with the index the app creates at startup
