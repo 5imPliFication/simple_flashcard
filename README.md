@@ -44,6 +44,21 @@ docker run -p 8080:8080 --env-file .env simple-flashcard
 
 Production needs HTTPS. See the checklist in [docs/SETUP.md](docs/SETUP.md#3-production-checklist).
 
+## Connect an AI assistant (MCP)
+
+The app is also an [MCP](https://modelcontextprotocol.io) server at `/mcp` (Streamable HTTP), so Claude and other MCP clients can manage your decks, quiz you and save your progress.
+
+1. Sign in, open **Settings → AI assistants** and create a token. It's shown once.
+2. Add the server. For Claude Code:
+
+   ```sh
+   claude mcp add --transport http flashcards http://localhost:8080/mcp --header "Authorization: Bearer sfc_..."
+   ```
+
+   Other clients: server URL `<your site>/mcp`, header `Authorization: Bearer <token>`.
+
+Tools: `list_my_decks`, `get_deck`, `create_deck`, `update_deck`, `add_cards`, `delete_deck`, `copy_deck`, `search_public_decks`, `get_card_progress`, `record_answers`, `get_study_stats`, `list_unfinished_sessions`. They use the same permission checks as the web app. Revoke a token in Settings at any time. Full reference: [docs/MCP.md](docs/MCP.md).
+
 ## Features
 
 - **Decks:** create, edit, delete, tags. Bulk-add by pasting `term<TAB>definition` or `term - definition` lines.

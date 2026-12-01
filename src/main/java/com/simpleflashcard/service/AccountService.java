@@ -18,14 +18,16 @@ public class AccountService {
     private final StudyService study;
     private final MongoSessionRepository sessions;
     private final SocialService social;
+    private final ApiTokenService tokens;
 
     public AccountService(UserRepository users, DeckService decks, StudyService study, MongoSessionRepository sessions,
-            SocialService social) {
+            SocialService social, ApiTokenService tokens) {
         this.users = users;
         this.decks = decks;
         this.study = study;
         this.sessions = sessions;
         this.social = social;
+        this.tokens = tokens;
     }
 
     /** Ends every sign-in session of this user, on every device. Returns how many were ended. */
@@ -35,7 +37,7 @@ public class AccountService {
 
     /**
      * Deletes the user, their decks (with everyone's progress, likes, bookmarks and reports on them),
-     * their own study data, likes, bookmarks and reports, and their sessions.
+     * their own study data, likes, bookmarks, reports and access tokens, and their sessions.
      */
     public void delete(User user, String confirm) {
         if (!Handles.normalize(confirm).equals(user.getHandle())) {
@@ -44,6 +46,7 @@ public class AccountService {
         social.deleteAllFor(user);   // first, so like/bookmark counts on other people's decks go back down
         decks.deleteAllOwnedBy(user);
         study.deleteAllFor(user);
+        tokens.deleteAllFor(user);
         users.delete(user);
         signOutEverywhere(user);
     }

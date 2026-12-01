@@ -48,7 +48,9 @@ public class SecurityConfig {
                         .requestMatchers("/api/**").authenticated()
                         .anyRequest().permitAll())
                 // Cookie-to-header CSRF: JS reads the XSRF-TOKEN cookie and echoes it in X-XSRF-TOKEN.
-                .csrf(csrf -> csrf.spa().csrfTokenRepository(csrfTokens))
+                .csrf(csrf -> csrf.spa().csrfTokenRepository(csrfTokens)
+                        // MCP clients send a bearer token, not cookies, so CSRF doesn't apply there.
+                        .ignoringRequestMatchers("/mcp"))
                 // Issue the XSRF-TOKEN cookie on the first response, before the app's first write.
                 .addFilterAfter(new CsrfCookieFilter(), CsrfFilter.class)
                 .requestCache(cache -> cache.disable())

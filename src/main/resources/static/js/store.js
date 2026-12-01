@@ -370,6 +370,12 @@ window.Store = (() => {
       Object.keys(localStorage).filter((k) => k.startsWith('simple-flashcard.uploaded.')).forEach((k) => localStorage.removeItem(k));
       location.href = '/';
     },
+    /** Personal access tokens for AI assistants (MCP). The token itself is only in create()'s answer. */
+    tokens: {
+      list: () => api('/api/me/tokens'),
+      create: (name) => api('/api/me/tokens', { method: 'POST', body: { name } }),
+      revoke: (id) => api(`/api/me/tokens/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+    },
     checkHandle: (h) => api(`/api/handles/${encodeURIComponent(h)}/availability`),
     /** Public decks: { q, tag, sort: relevant|popular|new, length: any|short|medium|long, page, size }. */
     explore: (params) => api(`/api/explore?${qs(params)}`),

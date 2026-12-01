@@ -623,6 +623,13 @@ input[type="range"] { flex: 1; height: 28px; accent-color: var(--accent); cursor
 .set-body .handle-msg { margin: -6px 0 0; }
 .set-body .meta b { font-weight: 500; color: var(--s300); }
 .set-danger .h3 { color: var(--coral); }
+.token-new { width: 100%; }
+.token-new .input { flex: 1; min-width: 0; }
+.token-created { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; }
+.token-created .meta { margin: 0; }
+.token-value { display: block; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; overflow-wrap: anywhere; user-select: all; }
+.token-list { list-style: none; margin: 0; padding: 0; width: 100%; }
+.token-list li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .btn-danger-solid { border-color: rgb(240 138 126 / .5); color: var(--coral); }
 .btn-danger-solid:hover { background: var(--coral); border-color: var(--coral); color: var(--s950); }
 

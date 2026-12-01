@@ -1566,6 +1566,18 @@
         </section>
 
         <section class="set-row">
+          <div class="set-label"><h2 class="h3">AI assistants</h2><p class="meta">Let Claude or another MCP client read and edit your decks, quiz you and save your progress. Each access token works like your sign-in, so keep it secret and revoke any you stop using.</p></div>
+          <div class="set-body">
+            <form class="row-gap token-new" id="token-form" novalidate>
+              <input id="token-name" class="input" maxlength="60" placeholder="Name, e.g. Claude on my laptop" aria-label="Token name" autocomplete="off">
+              <button class="btn btn-sm" type="submit">Create token</button>
+            </form>
+            <div id="token-created" class="token-created" hidden></div>
+            <ul class="token-list" id="token-list"></ul>
+          </div>
+        </section>
+
+        <section class="set-row">
           <div class="set-label"><h2 class="h3">Devices</h2><p class="meta">Signs you out on every browser and device, including this one.</p></div>
           <div class="set-body"><button class="btn btn-sm" id="signout-all">Sign out everywhere</button></div>
         </section>
@@ -1614,6 +1626,43 @@
     $('#signout-all').onclick = async () => {
       if (!confirm('Sign out on every device, including this one?')) return;
       try { await Store.signOutEverywhere(); } catch (err) { toast(errorText(err), 'bad'); }
+    };
+
+    // AI assistants (MCP)
+    const mcpUrl = `${location.origin}/mcp`;
+    const when = (t) => (t ? new Date(t).toLocaleDateString() : 'never');
+    const renderTokens = async () => {
+      try {
+        const list = await Store.tokens.list();
+        $('#token-list').innerHTML = list.length ? list.map((t) => `
+          <li><span><b>${esc(t.name)}</b> <code>${esc(t.prefix)}…</code><br><span class="meta">Created ${esc(when(t.createdAt))} · last used ${esc(when(t.lastUsedAt))}</span></span>
+            <button class="btn btn-sm" data-revoke="${esc(t.id)}">Revoke</button></li>`).join('')
+          : '<li class="meta">No tokens yet.</li>';
+        $$('[data-revoke]').forEach((b) => {
+          b.onclick = async () => {
+            if (!confirm('Revoke this token? Assistants using it stop working.')) return;
+            try { await Store.tokens.revoke(b.dataset.revoke); renderTokens(); } catch (err) { toast(errorText(err), 'bad'); }
+          };
+        });
+      } catch (err) { $('#token-list').innerHTML = `<li class="meta">${esc(errorText(err))}</li>`; }
+    };
+    renderTokens();
+    $('#token-form').onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        const { token } = await Store.tokens.create($('#token-name').value.trim());
+        const cmd = `claude mcp add --transport http flashcards ${mcpUrl} --header "Authorization: Bearer ${token}"`;
+        const box = $('#token-created');
+        box.hidden = false;
+        box.innerHTML = `<p class="meta">Copy it now: it won't be shown again.</p>
+          <code class="token-value">${esc(token)}</code>
+          <p class="meta">Server URL <code>${esc(mcpUrl)}</code>, header <code>Authorization: Bearer &lt;token&gt;</code>. For Claude Code:</p>
+          <code class="token-value">${esc(cmd)}</code>
+          <button class="btn btn-sm" type="button" id="token-copy">Copy command</button>`;
+        $('#token-copy').onclick = () => navigator.clipboard.writeText(cmd).then(() => toast('Copied'));
+        $('#token-name').value = '';
+        renderTokens();
+      } catch (err) { toast(errorText(err), 'bad'); }
     };
 
     // delete

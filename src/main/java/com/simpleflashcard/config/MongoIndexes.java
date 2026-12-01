@@ -12,6 +12,7 @@ import org.springframework.data.mongodb.core.index.Index;
 import org.springframework.data.mongodb.core.index.PartialIndexFilter;
 import org.springframework.stereotype.Component;
 
+import com.simpleflashcard.model.ApiToken;
 import com.simpleflashcard.model.Deck;
 import com.simpleflashcard.model.DeckProgress;
 import com.simpleflashcard.repository.MongoSessionRepository;
@@ -82,6 +83,10 @@ public class MongoIndexes implements ApplicationRunner {
         reports.createIndex(new Index().on("status", Direction.ASC).on("createdAt", Direction.DESC)
                 .named("status_recent"));
         reports.createIndex(new Index().on("reporterId", Direction.ASC).named("reporter"));
+
+        var tokens = mongo.indexOps(ApiToken.class);
+        tokens.createIndex(new Index().on("tokenHash", Direction.ASC).unique().named("tokenHash_unique"));
+        tokens.createIndex(new Index().on("userId", Direction.ASC).on("createdAt", Direction.DESC).named("user_recent"));
 
         var sessions = mongo.indexOps(MongoSessionRepository.COLLECTION);
         sessions.createIndex(new Index().on("expireAt", Direction.ASC).expire(Duration.ZERO).named("expire_ttl"));

@@ -67,7 +67,7 @@ public class ApiGuardFilter extends OncePerRequestFilter {
         if (path.startsWith("/oauth2/") || path.startsWith("/login/")) {
             return "auth";
         }
-        if (path.startsWith("/api/")) {
+        if (path.startsWith("/api/") || path.equals("/mcp")) {
             return "GET".equals(method) || "HEAD".equals(method) ? "read" : "write";
         }
         return null;
