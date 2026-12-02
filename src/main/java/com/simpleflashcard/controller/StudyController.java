@@ -70,6 +70,18 @@ public class StudyController {
         return study.recordAnswers(currentUser.requireWithHandle(principal), id, body.answers());
     }
 
+    @PutMapping("/decks/{id}/cards/{cardId}/star")
+    public ProgressView star(@AuthenticationPrincipal OidcUser principal, @PathVariable String id,
+            @PathVariable String cardId) {
+        return study.star(currentUser.requireWithHandle(principal), id, cardId, true);
+    }
+
+    @DeleteMapping("/decks/{id}/cards/{cardId}/star")
+    public ProgressView unstar(@AuthenticationPrincipal OidcUser principal, @PathVariable String id,
+            @PathVariable String cardId) {
+        return study.star(currentUser.requireWithHandle(principal), id, cardId, false);
+    }
+
     @PostMapping("/decks/{id}/test-results")
     public ProgressView testResult(@AuthenticationPrincipal OidcUser principal, @PathVariable String id,
             @Valid @RequestBody TestResultRequest result) {

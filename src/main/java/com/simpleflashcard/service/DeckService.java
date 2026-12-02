@@ -264,7 +264,7 @@ public class DeckService {
     public record DecksDeleted(List<String> deckIds) {
     }
 
-    /** Drops per-card stats for cards that were removed from the deck, so "known" counts stay right. */
+    /** Drops per-card stats and stars for cards that were removed from the deck, so "known" counts stay right. */
     private void pruneCardStats(Deck deck, Set<String> oldCardIds) {
         Set<String> removed = new HashSet<>(oldCardIds);
         deck.getCards().forEach(c -> removed.remove(c.id()));
@@ -273,6 +273,7 @@ public class DeckService {
         }
         Update update = new Update();
         removed.forEach(cardId -> update.unset("cards." + cardId));
+        update.pullAll("starred", removed.toArray());
         mongo.updateMulti(query(where("deckId").is(deck.getId())), update, DeckProgress.class);
     }
 

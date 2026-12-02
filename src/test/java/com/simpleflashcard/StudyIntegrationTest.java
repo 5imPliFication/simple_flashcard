@@ -132,6 +132,37 @@ class StudyIntegrationTest {
                 .andExpect(status().isBadRequest());
     }
 
+    // ---------- starred cards ----------
+
+    @Test
+    void cardsCanBeStarredUnstarredAndDropWithTheCard() throws Exception {
+        signedUp("s1", "alice");
+        signedUp("s2", "bob");
+        String id = create("s1", "Deck", "");
+        String star = "/api/decks/" + id + "/cards/%s/star";
+
+        mvc.perform(put(star.formatted("c1")).with(as("s1")).with(csrf()))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.starred", hasSize(1)));
+        mvc.perform(put(star.formatted("c1")).with(as("s1")).with(csrf()))
+                .andExpect(jsonPath("$.starred", hasSize(1)));
+        mvc.perform(put(star.formatted("c2")).with(as("s1")).with(csrf()))
+                .andExpect(jsonPath("$.starred", hasSize(2)));
+        mvc.perform(delete(star.formatted("c2")).with(as("s1")).with(csrf()))
+                .andExpect(jsonPath("$.starred[0]").value("c1")).andExpect(jsonPath("$.starred", hasSize(1)));
+        mvc.perform(get("/api/decks/" + id).with(as("s1")))
+                .andExpect(jsonPath("$.progress.starred[0]").value("c1"));
+
+        mvc.perform(put(star.formatted("nope")).with(as("s1")).with(csrf())).andExpect(status().isNotFound());
+        mvc.perform(put(star.formatted("c1")).with(as("s2")).with(csrf())).andExpect(status().isNotFound());
+
+        // removing the card from the deck removes its star
+        mvc.perform(json(put("/api/decks/" + id), """
+                {"title": "Deck", "version": 0, "cards": [{"id": "c2", "term": "b", "definition": "2"}]}
+                """).with(as("s1"))).andExpect(status().isOk());
+        mvc.perform(get("/api/decks/" + id).with(as("s1")))
+                .andExpect(jsonPath("$.progress.starred", hasSize(0)));
+    }
+
     @Test
     void sessionsOnOtherPeoplesPrivateDecksAreNotFound() throws Exception {
         signedUp("s1", "alice");

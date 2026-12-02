@@ -2,7 +2,7 @@
  *   LocalStore — decks in localStorage (guest mode, or when the page is opened as a file)
  *   ApiStore   — decks in your account, through the Spring backend
  * A deck is { id, title, description, tags, visibility, cards: [{ id, term, definition }], version, mine, owner,
- *             best, cardStats: { [cardId]: { correct, wrong, last } } }.
+ *             best, cardStats: { [cardId]: { correct, wrong, last } }, starred: [cardId] }.
  * A study session is { state, done, total } where state is the mode's own bookkeeping (see app.js).
  */
 window.Store = (() => {
@@ -109,7 +109,7 @@ window.Store = (() => {
     cardCount: d.cards.length, preview: d.cards.slice(0, 4).map((c) => c.term), best: d.best ?? null,
     known: countStates(d).known, updatedAt: d.updatedAt,
   });
-  const localDeck = (d) => clone({ version: 0, tags: [], visibility: 'PRIVATE', cardStats: {}, ...d, mine: true });
+  const localDeck = (d) => clone({ version: 0, tags: [], visibility: 'PRIVATE', cardStats: {}, starred: [], ...d, mine: true });
   function addLocalAnswers(d, answers) {
     d.cardStats = d.cardStats || {};
     const ids = new Set(d.cards.map((c) => c.id));
@@ -179,6 +179,7 @@ window.Store = (() => {
       });
       const ids = new Set(d.cards.map((c) => c.id));
       Object.keys(d.cardStats || {}).forEach((cid) => { if (!ids.has(cid)) delete d.cardStats[cid]; });
+      d.starred = (d.starred || []).filter((cid) => ids.has(cid));
       persist();
       return localDeck(d);
     },
@@ -212,6 +213,16 @@ window.Store = (() => {
       persist();
       return { cards: clone(d.cardStats) };
     },
+    /** Stars a card to come back to later. Returns the deck's starred card ids. */
+    async star(id, cardId, on) {
+      const d = findLocal(id);
+      if (!d.cards.some((c) => c.id === cardId)) throw new ApiError(404, { code: 'not-found', detail: 'Card not found.' });
+      const set = new Set(d.starred || []);
+      if (on) set.add(cardId); else set.delete(cardId);
+      d.starred = [...set];
+      persist();
+      return [...d.starred];
+    },
     async getStudy(id, mode) {
       const s = local.study[studyKey(id, mode)];
       return s && !s.finished ? clone(s) : null;
@@ -242,6 +253,7 @@ window.Store = (() => {
   const qs = (o) => new URLSearchParams(Object.entries(o).filter(([, v]) => v !== '' && v != null)).toString();
   const fromApi = (d) => ({
     ...d, best: d.progress ? d.progress.bestTestPct ?? null : null, cardStats: (d.progress && d.progress.cards) || {},
+    starred: (d.progress && d.progress.starred) || [],
   });
   const toInput = (d) => ({
     title: d.title, description: d.description || '', tags: d.tags || [], version: d.version, visibility: d.visibility,
@@ -280,6 +292,10 @@ window.Store = (() => {
     },
     async recordAnswers(id, answers) {
       return api(`${deckPath(id)}/answers`, { method: 'POST', body: { answers } });
+    },
+    async star(id, cardId, on) {
+      const p = await api(`${deckPath(id)}/cards/${encodeURIComponent(cardId)}/star`, { method: on ? 'PUT' : 'DELETE' });
+      return (p && p.starred) || [];
     },
     getStudy: (id, mode) => api(`${deckPath(id)}/study/${mode}`),
     async saveStudy(id, mode, body, { keepalive = false } = {}) {

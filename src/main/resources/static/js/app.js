@@ -59,9 +59,10 @@
     [/^#\/new$/, (ctx) => viewEdit(ctx, null)],
     [/^#\/deck\/([\w-]+)$/, viewDeck],
     [/^#\/edit\/([\w-]+)$/, viewEdit],
-    [/^#\/flash\/([\w-]+)$/, viewFlash],
-    [/^#\/learn\/([\w-]+)$/, (ctx, id) => viewLearn(ctx, id, false)],
-    [/^#\/learn\/([\w-]+)\/weak$/, (ctx, id) => viewLearn(ctx, id, true)],
+    [/^#\/flash\/([\w-]+)$/, (ctx, id) => viewFlash(ctx, id, false)],
+    [/^#\/flash\/([\w-]+)\/starred$/, (ctx, id) => viewFlash(ctx, id, true)],
+    [/^#\/learn\/([\w-]+)$/, (ctx, id) => viewLearn(ctx, id, null)],
+    [/^#\/learn\/([\w-]+)\/(weak|starred)$/, viewLearn],
     [/^#\/u\/([\w-]+)$/, viewProfile],
     [/^#\/settings$/, viewSettings],
     [/^#\/saved$/, viewSaved],
@@ -263,6 +264,34 @@
     <div class="options" ${qi !== '' ? `data-q="${qi}"` : ''}>
       ${q.options.map((o, k) => `<button type="button" class="opt" data-k="${k}"><span class="opt-key">${k + 1}</span><span class="opt-text">${esc(o)}</span></button>`).join('')}
     </div>`;
+
+  /* ----- starred cards: mark a card to come back to it later ----- */
+  const canStar = (deck) => !deck.remote;
+  const isStarred = (deck, cardId) => (deck.starred || []).includes(cardId);
+  const starBtnHTML = (deck, cardId, cls = '') => {
+    const on = isStarred(deck, cardId);
+    return `<button type="button" class="star-btn ${cls}${on ? ' on' : ''}" data-star="${esc(cardId)}" aria-pressed="${on}"
+      aria-label="${on ? 'Unstar this card' : 'Star this card to come back to it'}" title="${on ? 'Starred' : 'Star to come back later'}">${on ? '★' : '☆'}</button>`;
+  };
+  const paintStar = (b, on) => {
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+    b.setAttribute('aria-label', on ? 'Unstar this card' : 'Star this card to come back to it');
+    b.title = on ? 'Starred' : 'Star to come back later';
+    b.textContent = on ? '★' : '☆';
+  };
+  /** Flips the star on one card, updating every button for it right away and undoing that if the save fails. */
+  async function toggleStar(deck, cardId, onChange) {
+    const want = !isStarred(deck, cardId);
+    const apply = (on) => {
+      deck.starred = on ? [...new Set([...(deck.starred || []), cardId])] : (deck.starred || []).filter((x) => x !== cardId);
+      $$(`[data-star="${CSS.escape(cardId)}"]`).forEach((b) => paintStar(b, on));
+      if (onChange) onChange();
+    };
+    apply(want);
+    try { deck.starred = await store.star(deck.id, cardId, want); if (onChange) onChange(); }
+    catch (e) { apply(!want); toast(errorText(e), 'bad'); }
+  }
 
   function needMore(deck, mode) {
     app.innerHTML = `
@@ -745,11 +774,31 @@
       </div>
 
       <section class="section tight">
-        <h2 class="h3">Cards</h2>
-        <ol class="card-list">
-          ${deck.cards.map((c, i) => `<li><span class="meta cl-num"><i class="dot ${stateOf(c)}" title="${STATE_LABEL[stateOf(c)]}"></i>${i + 1}</span><div class="cl-term">${esc(c.term)}</div><div class="cl-def">${esc(c.definition)}</div></li>`).join('')}
+        <div class="cards-head">
+          <h2 class="h3">Cards</h2>
+          ${canStar(deck) ? '<div class="starred-bar" id="starred-bar"></div>' : ''}
+        </div>
+        <ol class="card-list${canStar(deck) ? ' with-star' : ''}">
+          ${deck.cards.map((c, i) => `<li><span class="meta cl-num"><i class="dot ${stateOf(c)}" title="${STATE_LABEL[stateOf(c)]}"></i>${i + 1}</span><div class="cl-term">${esc(c.term)}</div><div class="cl-def">${esc(c.definition)}</div>${canStar(deck) ? starBtnHTML(deck, c.id) : ''}</li>`).join('')}
         </ol>
       </section>`;
+
+    const renderStarredBar = () => {
+      const bar = $('#starred-bar');
+      if (!bar) return;
+      const ids = new Set(deck.cards.map((c) => c.id));
+      const count = (deck.starred || []).filter((x) => ids.has(x)).length;
+      bar.innerHTML = count
+        ? `<span class="meta"><span class="accent">★</span> ${count} starred</span>
+           <a class="btn btn-sm" href="#/flash/${esc(deck.id)}/starred">Flip starred</a>
+           ${few ? '' : `<a class="btn btn-sm" href="#/learn/${esc(deck.id)}/starred">Learn starred</a>`}`
+        : '<span class="meta">Star a card (☆) to come back to it later.</span>';
+    };
+    renderStarredBar();
+    $('.card-list').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-star]');
+      if (b) toggleStar(deck, b.dataset.star, renderStarredBar);
+    });
 
     sizeBars(app);
     $$('[data-exp]').forEach((b) => { b.onclick = () => doExport([deck], b.dataset.exp); });
@@ -1025,12 +1074,25 @@
   }
 
   /* =============== views: flashcards =============== */
-  async function viewFlash(ctx, id) {
+  /** starredOnly: flip through just the starred cards. That run isn't saved as a session. */
+  async function viewFlash(ctx, id, starredOnly) {
     await ctx.load(settled());
-    const [deck, saved] = await ctx.load(Promise.all([store.get(id), store.getStudy(id, 'flash').catch(() => null)]));
-    let order = [...deck.cards], i = 0, front = 'term', shuffled = false;
+    const [deck, saved] = await ctx.load(Promise.all([
+      store.get(id), starredOnly ? null : store.getStudy(id, 'flash').catch(() => null)]));
+    const cards = starredOnly ? deck.cards.filter((c) => isStarred(deck, c.id)) : deck.cards;
+    if (!cards.length) {
+      app.innerHTML = `
+        <a class="back" href="#/deck/${esc(deck.id)}">${esc(deck.title)}</a>
+        <div class="empty">
+          <h2 class="h2">No starred cards yet</h2>
+          <p class="lede">Star a card (☆) on the deck page or while flipping, and it shows up here.</p>
+          <a class="btn btn-primary" href="#/flash/${esc(deck.id)}">Flip the whole deck</a>
+        </div>`;
+      return;
+    }
+    let order = [...cards], i = 0, front = 'term', shuffled = false;
     const st = saved && saved.state;
-    const resumed = Boolean(st && st.index > 0 && st.index < deck.cards.length);
+    const resumed = Boolean(st && st.index > 0 && st.index < cards.length);
     if (resumed) {
       order = restoreOrder(deck, st.order);
       i = Math.min(st.index, order.length - 1);
@@ -1038,23 +1100,26 @@
       shuffled = Boolean(st.shuffled);
     }
     let furthest = i;
-    const saver = studySaver(deck.id, 'flash');
+    const saver = starredOnly ? { saw() {}, save() {} } : studySaver(deck.id, 'flash');
     const persist = (now = false) => saver.save(() => ({
       state: { order: order.map((c) => c.id), index: Math.min(i, order.length), side: front, shuffled },
       done: Math.min(i, order.length), total: order.length, finished: i >= order.length,
     }), now);
 
     app.innerHTML = `
-      ${studyTop(deck, 'Flashcards')}
+      ${studyTop(deck, starredOnly ? 'Starred cards' : 'Flashcards')}
       ${resumed ? resumeNote(`Picked up where you left off, at card ${i + 1}.`) : ''}
+      <div class="flip-wrap">
+      ${canStar(deck) ? '<button type="button" class="star-btn flip-star" id="flip-star"></button>' : ''}
       <div class="flip" id="flip" role="button" tabindex="0" aria-label="Flip card">
         <div class="flip-inner">
           <div class="face face-front"><span class="face-tag" id="tag-f"></span><div class="face-text" id="txt-f"></div><span class="face-hint">Click or press Space to flip</span></div>
           <div class="face face-back"><span class="face-tag" id="tag-b"></span><div class="face-text" id="txt-b"></div></div>
         </div>
       </div>
+      </div>
       <div class="empty" id="done" hidden>
-        <h2 class="h2">That's all ${deck.cards.length}.</h2>
+        <h2 class="h2">That's all ${cards.length}.</h2>
         <p class="lede">Go around again, or check yourself with multiple choice.</p>
         <div class="row-gap center">
           <button class="btn" id="restart">Go again</button>
@@ -1069,7 +1134,7 @@
         </div>
         <button class="btn btn-primary" id="next">Next</button>
       </div>
-      <p class="kbd-hint"><kbd>←</kbd> <kbd>→</kbd> navigate · <kbd>Space</kbd> flip · <kbd>S</kbd> shuffle</p>`;
+      <p class="kbd-hint"><kbd>←</kbd> <kbd>→</kbd> navigate · <kbd>Space</kbd> flip · <kbd>S</kbd> shuffle${canStar(deck) ? ' · <kbd>M</kbd> star' : ''}</p>`;
 
     const flip = $('#flip');
     const setFlipped = (v, anim = true) => {
@@ -1094,7 +1159,11 @@
       $('#tag-b').textContent = cap(back);
       setText($('#txt-f'), c[front]);
       setText($('#txt-b'), c[back]);
+      const sb = $('#flip-star');
+      if (sb) { sb.dataset.star = c.id; paintStar(sb, isStarred(deck, c.id)); }
     }
+    const starCurrent = () => { if (canStar(deck) && i < order.length) toggleStar(deck, order[i].id); };
+    $('#flip-star')?.addEventListener('click', starCurrent);
     function go(d) {
       const ni = Math.max(0, Math.min(order.length, i + d));
       if (ni === i) return;
@@ -1108,7 +1177,7 @@
     const toggleFlip = () => { if (!flip.hidden) setFlipped(!flip.classList.contains('flipped')); };
     const toggleShuffle = () => {
       shuffled = !shuffled;
-      order = shuffled ? shuffle(deck.cards) : [...deck.cards];
+      order = shuffled ? shuffle(cards) : [...cards];
       $('#shuf').setAttribute('aria-pressed', shuffled);
       hideNote(); reset(); persist();
       toast(shuffled ? 'Shuffled' : 'Original order');
@@ -1123,10 +1192,10 @@
       $('#swap').setAttribute('aria-pressed', front === 'definition');
       setFlipped(false, false); render(); persist();
     };
-    $('#restart').onclick = () => { if (shuffled) order = shuffle(deck.cards); reset(); };
+    $('#restart').onclick = () => { if (shuffled) order = shuffle(cards); reset(); };
     if (resumed) {
       $('#restart-session').onclick = () => {
-        order = shuffled ? shuffle(deck.cards) : [...deck.cards];
+        order = shuffled ? shuffle(cards) : [...cards];
         hideNote(); reset(); persist();
       };
     }
@@ -1137,31 +1206,37 @@
         if (e.target.closest('button, a') && e.target !== flip) return;
         e.preventDefault(); toggleFlip();
       } else if (e.key.toLowerCase() === 's') toggleShuffle();
+      else if (e.key.toLowerCase() === 'm') starCurrent();
     });
     render();
   }
 
   /* =============== views: learn =============== */
-  /** weakOnly: practise just the cards marked "needs work". That run isn't saved as a session, but answers still count. */
-  async function viewLearn(ctx, id, weakOnly) {
+  /**
+   * subset 'weak' or 'starred': practise just the cards marked "needs work", or the ones you starred.
+   * Those runs aren't saved as a session, but answers still count.
+   */
+  async function viewLearn(ctx, id, subset) {
     await ctx.load(settled());
     const [deck, saved] = await ctx.load(Promise.all([
-      store.get(id), weakOnly ? null : store.getStudy(id, 'learn').catch(() => null)]));
+      store.get(id), subset ? null : store.getStudy(id, 'learn').catch(() => null)]));
     if (deck.cards.length < 2) return needMore(deck, 'Learn');
-    const pool = weakOnly ? deck.cards.filter((c) => Store.cardState(deck.cardStats[c.id]) === 'weak') : deck.cards;
+    const pool = subset === 'weak' ? deck.cards.filter((c) => Store.cardState(deck.cardStats[c.id]) === 'weak')
+      : subset === 'starred' ? deck.cards.filter((c) => isStarred(deck, c.id)) : deck.cards;
     if (!pool.length) {
       app.innerHTML = `
         <a class="back" href="#/deck/${esc(deck.id)}">${esc(deck.title)}</a>
         <div class="empty">
-          <h2 class="h2">No weak cards right now</h2>
-          <p class="lede">Cards you miss in learn or test mode show up here.</p>
+          <h2 class="h2">${subset === 'starred' ? 'No starred cards yet' : 'No weak cards right now'}</h2>
+          <p class="lede">${subset === 'starred' ? 'Star a card (☆) on the deck page or while flipping, and it shows up here.'
+            : 'Cards you miss in learn or test mode show up here.'}</p>
           <a class="btn btn-primary" href="#/learn/${esc(deck.id)}">Learn the whole deck</a>
         </div>`;
       return;
     }
     const total = pool.length;
     let dir = 'term', queue, mastered, attempts, correctN, misses, cur, locked, waiting, pending;
-    const saver = studySaver(deck.id, weakOnly ? null : 'learn');
+    const saver = studySaver(deck.id, subset ? null : 'learn');
     const snapshot = (finished) => () => ({
       state: { order: queue.map((c) => c.id), index: 0, side: dir, shuffled: true, mastered: [...mastered],
         attempts, correct: correctN, misses: Object.fromEntries(misses) },
@@ -1184,7 +1259,7 @@
     }
 
     app.innerHTML = `
-      ${studyTop(deck, weakOnly ? 'Weak cards' : 'Learn')}
+      ${studyTop(deck, subset === 'starred' ? 'Starred cards' : subset === 'weak' ? 'Weak cards' : 'Learn')}
       ${resumed ? resumeNote(`Picked up where you left off: ${mastered.size} of ${total} mastered.`) : ''}
       <div class="learn-opts">
         <span class="meta">Prompt with</span>

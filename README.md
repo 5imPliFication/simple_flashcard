@@ -70,6 +70,7 @@ Tools: `list_my_decks`, `get_deck`, `create_deck`, `update_deck`, `add_cards`, `
 - **Accounts:** Google sign-in, a handle chosen on first sign-in, decks saved to MongoDB, search and pagination, and one-click upload of decks you made as a guest.
 - **Pick up where you left off:** flashcards and learn sessions save as you go and resume on any device. The home page lists unfinished sessions.
 - **Progress per card:** every learn and test answer counts. Cards are *known*, *learning*, *needs work* or *new*; the deck page shows the split and lets you practise just the weak cards.
+- **Starred cards:** star a card (☆ on the deck page, or <kbd>M</kbd> while flipping) to come back to it later, then flip or learn just the starred ones. Stars sync with your account; guests keep them in the browser.
 - **Streaks:** a daily streak, cards studied today and a 12-week activity grid, counted in your own time zone.
 - **Profiles and settings:** a public profile at `#/u/{handle}` with your bio and public decks; decks are private or public; settings for handle, bio, default visibility, export, sign out everywhere and delete account.
 
@@ -101,6 +102,7 @@ All JSON. Writes need the `X-XSRF-TOKEN` header (copied from the `XSRF-TOKEN` co
 | POST | `/api/decks/{id}/test-results` | `{ correct, total, answers }` → best/last score and per-card stats |
 | GET · PUT · DELETE | `/api/decks/{id}/study/{flash\|learn}` | Resume, save or discard a study session (GET is 204 when there's none) |
 | POST | `/api/decks/{id}/answers` | `{ answers: [{ cardId, correct }] }` outside a session |
+| PUT · DELETE | `/api/decks/{id}/cards/{cardId}/star` | Star / unstar a card → progress with `starred` card ids |
 | GET | `/api/me/study` · `/api/me/stats` | Unfinished sessions · streak and activity |
 | PUT | `/api/me/settings` | `{ bio, defaultVisibility, timeZone }`, all optional |
 | POST | `/api/me/sign-out-everywhere` | Ends every sign-in session |

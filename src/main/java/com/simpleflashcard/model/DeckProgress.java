@@ -2,7 +2,9 @@ package com.simpleflashcard.model;
 
 import java.time.Instant;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.Map;
+import java.util.Set;
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -42,6 +44,8 @@ public class DeckProgress {
     private Instant lastStudiedAt;
     /** Card id → stats. Card ids only use [A-Za-z0-9_-], so they're safe as field names. */
     private Map<String, CardStat> cards = new HashMap<>();
+    /** Card ids the user starred to come back to later. */
+    private Set<String> starred = new LinkedHashSet<>();
 
     public String getId() { return id; }
     public String getUserId() { return userId; }
@@ -51,4 +55,5 @@ public class DeckProgress {
     public int getTestsTaken() { return testsTaken; }
     public Instant getLastStudiedAt() { return lastStudiedAt; }
     public Map<String, CardStat> getCards() { return cards == null ? Map.of() : cards; }
+    public Set<String> getStarred() { return starred == null ? Set.of() : starred; }
 }
