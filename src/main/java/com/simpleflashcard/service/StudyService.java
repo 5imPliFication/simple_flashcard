@@ -139,6 +139,18 @@ public class StudyService {
         return ProgressView.of(progress);
     }
 
+    /** Stars or unstars one card, so the user can come back to it later. */
+    public ProgressView star(User user, String deckId, String cardId, boolean on) {
+        Deck deck = decks.readable(user, deckId);
+        if (deck.getCards().stream().noneMatch(c -> c.id().equals(cardId))) {
+            throw ApiException.notFound("Card");
+        }
+        Update update = on ? new Update().addToSet("starred", cardId) : new Update().pull("starred", cardId);
+        DeckProgress progress = mongo.findAndModify(progressQuery(user, deck), update,
+                FindAndModifyOptions.options().upsert(true).returnNew(true), DeckProgress.class);
+        return ProgressView.of(progress);
+    }
+
     // ---------- tests ----------
 
     public ProgressView recordTest(User user, String deckId, TestResultRequest result) {

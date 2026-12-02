@@ -42,9 +42,12 @@ public final class DeckDtos {
 
     // ---------- responses ----------
 
-    /** {@code known}/{@code weak} count cards (see {@link DeckProgress.CardStat}); {@code cards} has the per-card stats. */
+    /**
+     * {@code known}/{@code weak} count cards (see {@link DeckProgress.CardStat}); {@code cards} has the per-card stats;
+     * {@code starred} lists the card ids the user starred.
+     */
     public record ProgressView(Integer bestTestPct, Integer lastTestPct, int testsTaken, Instant lastStudiedAt,
-            int known, int weak, Map<String, DeckProgress.CardStat> cards) {
+            int known, int weak, Map<String, DeckProgress.CardStat> cards, List<String> starred) {
 
         public static ProgressView of(DeckProgress p) {
             if (p == null) {
@@ -54,7 +57,7 @@ public final class DeckDtos {
             int known = (int) cards.values().stream().filter(DeckProgress.CardStat::known).count();
             int weak = (int) cards.values().stream().filter(DeckProgress.CardStat::weak).count();
             return new ProgressView(p.getBestTestPct(), p.getLastTestPct(), p.getTestsTaken(), p.getLastStudiedAt(),
-                    known, weak, cards);
+                    known, weak, cards, List.copyOf(p.getStarred()));
         }
     }
 
